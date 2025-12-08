@@ -1,2 +1,9 @@
-<h1>Home#index</h1>
-<p>Find me in app/views/home/index.html.erb</p>
+<div class="container">
+  <h1>News Tinder</h1>
+  <p style="color: white; font-size: 18px;">Swipe through news articles and discover what matters to you</p>
+  
+  <div class="action-buttons">
+    <%= link_to "Sign up", new_user_registration_path, class: "alternative-action" %>
+    <%= link_to "Sign in", new_user_session_path, class: "alternative-action" %>
+  </div>
+</div>

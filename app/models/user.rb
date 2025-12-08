@@ -9,14 +9,11 @@ class User < ApplicationRecord
   after_create :create_default_preferences
 
   def create_default_preferences
-    create_user_preference(
-      preference_vector: {
-        finance: 0.0,
-        science: 0.0,
-        politics: 0.0,
-        culture: 0.0,
-        sports: 0.0
-      }
-    )
+    # Initialize all categories at 50.0
+    initial_vector = NewsArticle::CATEGORIES.each_with_object({}) do |category, hash|
+      hash[category.to_sym] = 50.0
+    end
+    
+    create_user_preference(preference_vector: initial_vector)
   end
 end

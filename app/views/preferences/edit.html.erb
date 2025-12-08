@@ -1,0 +1,46 @@
+<div class="container">
+  <h1>Set Your News Preferences</h1>
+  <p style="color: white; font-size: 16px; margin-bottom: 30px;">
+    Adjust the sliders to indicate your interest level (0-100) for each category. 
+    All fields are optional and default to 50.
+  </p>
+  
+  <%= form_with model: @user_preference, url: preferences_path, local: true do |f| %>
+    <div class="preferences-form">
+      <% NewsArticle::CATEGORIES.each do |category| %>
+        <div class="preference-field">
+          <%= f.label category.humanize, class: "preference-label" %>
+          <div class="slider-container">
+            <%= f.range_field category.to_sym, 
+                in: 0..100, 
+                value: @user_preference.preference_vector[category.to_sym] || 50,
+                class: "preference-slider",
+                id: "preference_#{category}" %>
+            <span class="slider-value" id="<%= category %>-value">
+              <%= @user_preference.preference_vector[category.to_sym] || 50 %>
+            </span>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    
+    <div class="form-actions">
+      <%= f.submit "Save Preferences", class: "btn-primary" %>
+      <%= link_to "Skip for now", root_path, class: "btn-secondary" %>
+    </div>
+  <% end %>
+</div>
+
+<script>
+  // Update displayed values as sliders move
+  document.querySelectorAll('.preference-slider').forEach(slider => {
+    const category = slider.id.replace('preference_', '');
+    const valueDisplay = document.getElementById(category + '-value');
+    if (valueDisplay) {
+      slider.addEventListener('input', (e) => {
+        valueDisplay.textContent = e.target.value;
+      });
+    }
+  });
+</script>
+

@@ -7,9 +7,13 @@ Rails.application.routes.draw do
     sign_up: 'sign_up',
     password: 'password',
     confirmation: 'confirmation',
-    unlock: 'unlock',
-    registration: 'registration'
+    unlock: 'unlock'
+  }, controllers: {
+    registrations: 'users/registrations'
   }
+
+  # Preferences routes
+  resource :preferences, only: [:edit, :update]
 
   root "home#index"
 

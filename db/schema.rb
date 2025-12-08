@@ -10,14 +10,24 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_08_053500) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_08_080000) do
   create_table "news_articles", force: :cascade do |t|
     t.string "article_name"
     t.text "article_summary"
     t.string "article_url"
     t.text "article_vector"
+    t.string "author"
+    t.text "content"
     t.datetime "created_at", null: false
+    t.text "openai_category_scores"
+    t.datetime "published_at"
+    t.string "source_id"
+    t.string "source_name"
     t.datetime "updated_at", null: false
+    t.string "url_to_image"
+    t.index ["article_url"], name: "index_news_articles_on_article_url", unique: true
+    t.index ["published_at"], name: "index_news_articles_on_published_at"
+    t.index ["source_id"], name: "index_news_articles_on_source_id"
   end
 
   create_table "swipes", force: :cascade do |t|
@@ -39,15 +49,17 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_08_053500) do
   end
 
   create_table "users", force: :cascade do |t|
+    t.text "bio"
     t.datetime "created_at", null: false
     t.datetime "current_sign_in_at"
     t.string "current_sign_in_ip"
     t.string "email"
+    t.string "encrypted_password", default: "", null: false
     t.string "first_name"
     t.string "last_name"
     t.datetime "last_sign_in_at"
     t.string "last_sign_in_ip"
-    t.string "password"
+    t.string "linkedin_url"
     t.datetime "remember_created_at"
     t.datetime "reset_password_sent_at"
     t.string "reset_password_token"
