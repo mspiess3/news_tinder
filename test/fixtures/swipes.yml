@@ -1,0 +1,11 @@
+# Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
+
+one:
+  user: one
+  news_article: one
+  reaction: MyString
+
+two:
+  user: two
+  news_article: two
+  reaction: MyString
