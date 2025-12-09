@@ -27,11 +27,19 @@ class ArticlesController < ApplicationController
     
     # Calculate preference match percentage for display
     @preference_match_percentage = @article ? calculate_preference_match(@article, user_prefs) : 0
+    
+    # Load comments for the current article
+    if @article
+      @comments = @article.comments.top_level.includes(:user, comment_reactions: :user).recent
+      @comment = @article.comments.build
+    end
   end
   
   def read
     @article = NewsArticle.find(params[:id])
     @return_to_swipe = params[:return_to] == 'swipe'
+    @comments = @article.comments.top_level.includes(:user).recent
+    @comment = @article.comments.build
   end
   
   def liked
@@ -40,7 +48,7 @@ class ArticlesController < ApplicationController
                               .includes(:news_article)
                               .order(created_at: :desc)
   
-    @liked_articles = liked_swipes.map do |swipe|
+    all_liked_articles = liked_swipes.map do |swipe|
       article = swipe.news_article
       next nil unless article # Skip if article was deleted
       
@@ -55,6 +63,81 @@ class ArticlesController < ApplicationController
         liked_at: swipe.created_at
       }
     end.compact
+    
+    # Get available categories from ALL liked articles (before filtering)
+    @available_categories = {}
+    all_liked_articles.each do |item|
+      article = item[:article]
+      next unless article.openai_category_scores.present?
+      
+      article.openai_category_scores.each do |category, score|
+        if score.to_f > 0
+          @available_categories[category] ||= 0
+          @available_categories[category] += 1
+        end
+      end
+    end
+    @available_categories = @available_categories.sort_by { |k, v| -v }.to_h
+    
+    # Filter by multiple categories if provided
+    if params[:categories].present? && params[:categories].is_a?(Array)
+      @selected_categories = params[:categories].select { |c| NewsArticle::CATEGORIES.include?(c) }
+      if @selected_categories.any?
+        @liked_articles = all_liked_articles.select do |item|
+          article = item[:article]
+          next false unless article.openai_category_scores.present?
+          
+          # Check if article matches ALL of the selected categories (AND logic)
+          @selected_categories.all? do |category|
+            category_score = article.openai_category_scores[category] || 
+                           article.openai_category_scores[category.to_sym]
+            category_score.to_f > 0
+          end
+        end
+      else
+        @selected_categories = []
+        @liked_articles = all_liked_articles
+      end
+    else
+      @selected_categories = []
+      @liked_articles = all_liked_articles
+    end
+  end
+
+  def public
+    # Top liked articles (by swipe count where reaction = 'right')
+    @top_liked = NewsArticle.joins(:swipes)
+                            .where(swipes: { reaction: 'right' })
+                            .group('news_articles.id')
+                            .order('COUNT(swipes.id) DESC')
+                            .limit(10)
+                            .includes(:news_source, :swipes, :comments)
+    
+    # Top commented articles (by comment count)
+    @top_commented = NewsArticle.joins(:comments)
+                                .group('news_articles.id')
+                                .order('COUNT(comments.id) DESC')
+                                .limit(10)
+                                .includes(:news_source, :swipes, :comments)
+    
+    # Calculate stats for each article
+    @top_liked_with_stats = @top_liked.map do |article|
+      {
+        article: article,
+        likes_count: article.swipes.select { |s| s.reaction == 'right' }.count,
+        comments_count: article.comments.count,
+        source_credibility: article.source_credibility
+      }
+    end
+    
+    @top_commented_with_stats = @top_commented.map do |article|
+      {
+        article: article,
+        likes_count: article.swipes.select { |s| s.reaction == 'right' }.count,
+        comments_count: article.comments.count,
+        source_credibility: article.source_credibility
+      }
+    end
   end
   
   private

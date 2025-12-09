@@ -5,6 +5,8 @@ class User < ApplicationRecord
   has_one :user_preference, dependent: :destroy
   has_many :swipes, dependent: :destroy
   has_many :news_articles, through: :swipes
+  has_many :comments, dependent: :destroy
+  has_many :comment_reactions, dependent: :destroy
 
   after_create :create_default_preferences
 

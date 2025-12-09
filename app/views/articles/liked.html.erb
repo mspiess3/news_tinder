@@ -1,13 +1,79 @@
 <div class="liked-articles-container">
   <div class="liked-articles-header">
     <h1>Liked Articles</h1>
-    <%= link_to swipe_articles_path, class: "back-to-swipe-button" do %>
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-        <path d="M19 12H5M12 19l-7-7 7-7"/>
-      </svg>
-      Back to Swipe
-    <% end %>
+    <div class="header-actions">
+      <% if @liked_articles.any? && @available_categories.any? %>
+        <button class="filter-button" onclick="toggleFilterModal()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+          Filter
+          <% if @selected_categories.any? %>
+            <span class="filter-badge"><%= @selected_categories.count %></span>
+          <% end %>
+        </button>
+      <% end %>
+      <%= link_to swipe_articles_path, class: "back-to-swipe-button" do %>
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7"/>
+        </svg>
+        Back to Swipe
+      <% end %>
+    </div>
   </div>
+  
+  <!-- Filter Modal -->
+  <% if @liked_articles.any? && @available_categories.any? %>
+    <div id="filterModal" class="filter-modal" onclick="closeFilterModalOnOverlay(event)">
+      <div class="filter-modal-content" onclick="event.stopPropagation()">
+        <div class="filter-modal-header">
+          <h3>Filter by Category</h3>
+          <button class="filter-modal-close" onclick="closeFilterModal()">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+        <%= form_with url: liked_articles_path, method: :get, local: true, id: "filterForm" do |f| %>
+          <div class="filter-modal-body">
+            <% total_count = current_user.swipes.where(reaction: 'right').joins(:news_article).count %>
+            <div class="filter-checkbox-group">
+              <label class="filter-checkbox-label">
+                <%= check_box_tag "category_all", "all", @selected_categories.empty?, id: "category_all", class: "filter-checkbox", onchange: "toggleAllCategories(this)" %>
+                <span class="filter-checkbox-text">
+                  <strong>All Categories</strong>
+                  <span class="filter-count">(<%= total_count %>)</span>
+                </span>
+              </label>
+            </div>
+            <div class="filter-divider"></div>
+            <div class="filter-categories-list">
+              <% @available_categories.each do |category, count| %>
+                <div class="filter-checkbox-group">
+                  <label class="filter-checkbox-label">
+                    <%= check_box_tag "categories[]", category, @selected_categories.include?(category), id: "category_#{category}", class: "filter-checkbox", onchange: "handleCategoryChange()" %>
+                    <span class="filter-checkbox-text">
+                      <%= category.humanize %>
+                      <span class="filter-count">(<%= count %>)</span>
+                    </span>
+                  </label>
+                </div>
+              <% end %>
+            </div>
+          </div>
+          <div class="filter-modal-footer">
+            <% if @selected_categories.any? %>
+              <%= link_to liked_articles_path, class: "filter-clear-btn" do %>
+                Clear All
+              <% end %>
+            <% end %>
+            <button type="submit" class="filter-apply-btn" onclick="handleFilterSubmit(event)">Apply Filters</button>
+          </div>
+        <% end %>
+      </div>
+    </div>
+  <% end %>
   
   <% if @liked_articles.any? %>
     <div class="liked-articles-list">
@@ -49,12 +115,85 @@
       <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
         <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
       </svg>
-      <h2>No Liked Articles Yet</h2>
-      <p>Start swiping to like articles!</p>
-      <%= link_to swipe_articles_path, class: "start-swiping-button" do %>
-        Start Swiping
+      <h2><%= @selected_categories.any? ? "No articles found matching selected filters" : "No Liked Articles Yet" %></h2>
+      <p><%= @selected_categories.any? ? "Try selecting different categories." : "Start swiping to like articles!" %></p>
+      <% unless @selected_categories.any? %>
+        <%= link_to swipe_articles_path, class: "start-swiping-button" do %>
+          Start Swiping
+        <% end %>
       <% end %>
     </div>
   <% end %>
 </div>
+
+<script>
+  function toggleFilterModal() {
+    const modal = document.getElementById('filterModal');
+    if (modal) {
+      modal.classList.toggle('active');
+      document.body.style.overflow = modal.classList.contains('active') ? 'hidden' : '';
+    }
+  }
+  
+  function closeFilterModal() {
+    const modal = document.getElementById('filterModal');
+    if (modal) {
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  }
+  
+  function closeFilterModalOnOverlay(event) {
+    if (event.target.id === 'filterModal') {
+      closeFilterModal();
+    }
+  }
+  
+  function toggleAllCategories(checkbox) {
+    const allCheckboxes = document.querySelectorAll('.filter-checkbox:not(#category_all)');
+    allCheckboxes.forEach(cb => {
+      cb.checked = checkbox.checked;
+    });
+  }
+  
+  function handleCategoryChange() {
+    const categoryCheckboxes = document.querySelectorAll('.filter-checkbox:not(#category_all)');
+    const checkedCount = Array.from(categoryCheckboxes).filter(cb => cb.checked).length;
+    const allCheckbox = document.getElementById('category_all');
+    if (allCheckbox) {
+      allCheckbox.checked = checkedCount === 0 || checkedCount === categoryCheckboxes.length;
+    }
+  }
+  
+  function handleFilterSubmit(event) {
+    const allCheckbox = document.getElementById('category_all');
+    if (allCheckbox && allCheckbox.checked) {
+      // If "All Categories" is checked, clear all category filters
+      const categoryCheckboxes = document.querySelectorAll('.filter-checkbox:not(#category_all)');
+      categoryCheckboxes.forEach(cb => {
+        cb.checked = false;
+      });
+      // Remove the category_all from form submission
+      allCheckbox.disabled = true;
+    }
+  }
+  
+  // Close modal on Escape key
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      closeFilterModal();
+    }
+  });
+  
+  // Initialize: uncheck "All" if specific categories are selected
+  document.addEventListener('DOMContentLoaded', function() {
+    const categoryCheckboxes = document.querySelectorAll('.filter-checkbox:not(#category_all)');
+    const checkedCount = Array.from(categoryCheckboxes).filter(cb => cb.checked).length;
+    const allCheckbox = document.getElementById('category_all');
+    
+    if (checkedCount > 0 && checkedCount < categoryCheckboxes.length && allCheckbox) {
+      allCheckbox.checked = false;
+    }
+  });
+</script>
 

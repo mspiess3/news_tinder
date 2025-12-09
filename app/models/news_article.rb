@@ -1,5 +1,7 @@
 class NewsArticle < ApplicationRecord
   belongs_to :news_source, optional: true
+  has_many :comments, dependent: :destroy
+  has_many :swipes, dependent: :destroy
   serialize :openai_category_scores, coder: JSON
   
   # Categories for OpenAI scoring (scores 0-100)

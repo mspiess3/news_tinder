@@ -70,5 +70,108 @@
       </div>
     </div>
   </article>
+
+  <!-- Comments Section -->
+  <div class="comments-section">
+    <div class="comments-header">
+      <h2 class="comments-title">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+        </svg>
+        Discussion
+        <span class="comments-count">(<%= @comments.count %>)</span>
+      </h2>
+    </div>
+
+    <!-- Comment Form -->
+    <div class="comment-form-container">
+      <%= form_with url: news_article_comments_path(@article), model: @comment, class: "comment-form", local: true do |f| %>
+        <div class="comment-input-wrapper">
+          <%= f.text_area :body, 
+              placeholder: "Share your thoughts...", 
+              class: "comment-textarea",
+              rows: 3,
+              maxlength: 5000 %>
+          <div class="comment-actions">
+            <span class="char-count">0 / 5000</span>
+            <%= f.submit "Post Comment", class: "comment-submit-btn" %>
+          </div>
+        </div>
+      <% end %>
+    </div>
+
+    <!-- Comments List -->
+    <div class="comments-list">
+      <% if @comments.any? %>
+        <% @comments.each do |comment| %>
+          <div class="comment-item" data-comment-id="<%= comment.id %>">
+            <div class="comment-avatar">
+              <div class="avatar-circle">
+                <%= comment.user.username&.first&.upcase || comment.user.email&.first&.upcase || "U" %>
+              </div>
+            </div>
+            <div class="comment-content">
+              <div class="comment-header">
+                <span class="comment-author">
+                  <%= comment.user.username || comment.user.email.split('@').first %>
+                </span>
+                <span class="comment-time">
+                  <%= time_ago_in_words(comment.created_at) %> ago
+                </span>
+              </div>
+              <div class="comment-body">
+                <%= simple_format(comment.body) %>
+              </div>
+              <div class="comment-footer">
+                <% if comment.user == current_user %>
+                  <%= button_to news_article_comment_path(@article, comment), 
+                      method: :delete,
+                      class: "comment-delete-btn",
+                      data: { confirm: "Delete this comment?" },
+                      form: { class: "delete-comment-form" },
+                      params: { news_article_id: @article.id } do %>
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                    </svg>
+                    Delete
+                  <% end %>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        <% end %>
+      <% else %>
+        <div class="no-comments">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" opacity="0.5">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          <p>No comments yet. Be the first to share your thoughts!</p>
+        </div>
+      <% end %>
+    </div>
+  </div>
 </div>
+
+<script>
+  // Character counter for comment textarea
+  document.addEventListener('DOMContentLoaded', function() {
+    const textarea = document.querySelector('.comment-textarea');
+    const charCount = document.querySelector('.char-count');
+    
+    if (textarea && charCount) {
+      textarea.addEventListener('input', function() {
+        const length = this.value.length;
+        charCount.textContent = `${length} / 5000`;
+        
+        if (length > 4500) {
+          charCount.style.color = '#ff6b6b';
+        } else if (length > 4000) {
+          charCount.style.color = '#ffab40';
+        } else {
+          charCount.style.color = 'rgba(255, 255, 255, 0.6)';
+        }
+      });
+    }
+  });
+</script>
 

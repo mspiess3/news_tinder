@@ -10,7 +10,33 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_08_091000) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_09_151731) do
+  create_table "comment_reactions", force: :cascade do |t|
+    t.integer "comment_id", null: false
+    t.datetime "created_at", null: false
+    t.string "reaction", null: false
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["comment_id", "reaction"], name: "index_comment_reactions_on_comment_id_and_reaction"
+    t.index ["comment_id", "user_id"], name: "index_comment_reactions_on_comment_id_and_user_id", unique: true
+    t.index ["comment_id"], name: "index_comment_reactions_on_comment_id"
+    t.index ["user_id"], name: "index_comment_reactions_on_user_id"
+  end
+
+  create_table "comments", force: :cascade do |t|
+    t.text "body", null: false
+    t.datetime "created_at", null: false
+    t.integer "news_article_id", null: false
+    t.integer "parent_id"
+    t.datetime "updated_at", null: false
+    t.integer "user_id", null: false
+    t.index ["news_article_id", "created_at"], name: "index_comments_on_news_article_id_and_created_at"
+    t.index ["news_article_id"], name: "index_comments_on_news_article_id"
+    t.index ["parent_id"], name: "index_comments_on_parent_id"
+    t.index ["user_id", "created_at"], name: "index_comments_on_user_id_and_created_at"
+    t.index ["user_id"], name: "index_comments_on_user_id"
+  end
+
   create_table "news_articles", force: :cascade do |t|
     t.string "article_name"
     t.text "article_summary"
@@ -81,6 +107,11 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_08_091000) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "comment_reactions", "comments"
+  add_foreign_key "comment_reactions", "users"
+  add_foreign_key "comments", "comments", column: "parent_id"
+  add_foreign_key "comments", "news_articles"
+  add_foreign_key "comments", "users"
   add_foreign_key "news_articles", "news_sources"
   add_foreign_key "swipes", "news_articles"
   add_foreign_key "swipes", "users"
