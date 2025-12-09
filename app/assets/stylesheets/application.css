@@ -12,6 +12,100 @@ body {
   color: #333;
 }
 
+/* Site Header */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  width: 100%;
+  padding: 16px 20px;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 4px 16px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.site-header-content {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 20px;
+}
+
+.site-header-centered .site-header-content {
+  display: flex;
+  grid-template-columns: none;
+  justify-content: center;
+}
+
+.site-header-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-buttons-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: flex-start;
+}
+
+.nav-buttons-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.site-logo-link {
+  text-decoration: none;
+  display: inline-block;
+  transition: transform 0.2s;
+}
+
+.site-logo-link:hover {
+  transform: scale(1.05);
+  text-decoration: none;
+}
+
+.site-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.98);
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  letter-spacing: -0.5px;
+  cursor: pointer;
+}
+
+.logo-image {
+  width: 36px;
+  height: 36px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+  transition: transform 0.3s ease;
+}
+
+.site-logo-link:hover .logo-image {
+  transform: scale(1.1) rotate(-5deg);
+}
+
+.logo-text {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 1) 0%, rgba(255, 255, 255, 0.9) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
 .container {
   max-width: 600px;
   margin: 0 auto;
@@ -1709,26 +1803,7 @@ a:hover {
   }
 }
 
-/* Swipe Header Buttons */
-.swipe-header-left {
-  position: absolute;
-  top: 20px;
-  left: 20px;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.swipe-header-right {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  z-index: 100;
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+/* Swipe Header Buttons - Removed, now in site header */
 
 .public-button {
   display: inline-flex;
@@ -2800,15 +2875,56 @@ a:hover {
 
 @media (max-width: 768px) {
   .swipe-header-left {
-    top: 16px;
+    top: 76px;
     left: 16px;
     gap: 8px;
   }
   
   .swipe-header-right {
-    top: 16px;
+    top: 76px;
     right: 16px;
     gap: 8px;
+  }
+  
+  .site-header {
+    padding: 12px 16px;
+  }
+  
+  .site-header-content {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  
+  .site-header-content {
+    grid-template-columns: 1fr !important;
+    gap: 12px;
+  }
+  
+  .site-header-centered .site-header-content {
+    grid-template-columns: 1fr;
+  }
+  
+  .nav-buttons-left,
+  .nav-buttons-right {
+    width: 100%;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+    order: 2;
+  }
+  
+  .site-header-center {
+    order: 1;
+    width: 100%;
+  }
+  
+  .site-logo {
+    font-size: 24px;
+  }
+  
+  .logo-image {
+    width: 32px;
+    height: 32px;
   }
   
   .public-button,
@@ -2817,6 +2933,8 @@ a:hover {
   .sign-out-button {
     padding: 10px 16px;
     font-size: 13px;
+    flex: 1;
+    min-width: calc(50% - 4px);
   }
   
   .public-button svg,

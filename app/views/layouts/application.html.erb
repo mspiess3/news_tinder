@@ -24,6 +24,54 @@
   </head>
 
   <body>
+    <header class="site-header <%= 'site-header-centered' unless user_signed_in? %>">
+      <div class="site-header-content">
+        <% if user_signed_in? %>
+          <div class="nav-buttons-left">
+            <%= link_to public_articles_path, class: "public-button" do %>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+              <span>Public</span>
+            <% end %>
+            <%= link_to liked_articles_path, class: "liked-articles-button" do %>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+              </svg>
+              <span>Liked Articles</span>
+            <% end %>
+          </div>
+        <% end %>
+        
+        <div class="site-header-center">
+          <%= link_to root_path, class: "site-logo-link" do %>
+            <h1 class="site-logo">
+              <%= image_tag "/fire-logo.png", alt: "News Tinder", class: "logo-image", onerror: "this.style.display='none'" %>
+              <span class="logo-text">News Tinder</span>
+            </h1>
+          <% end %>
+        </div>
+        
+        <% if user_signed_in? %>
+          <div class="nav-buttons-right">
+            <%= link_to profile_path, class: "profile-button" do %>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2M16 7a4 4 0 1 1-8 0 4 4 0 0 1 8 0z"></path>
+              </svg>
+              <span>Profile</span>
+            <% end %>
+            <%= button_to destroy_user_session_path, method: :delete, class: "sign-out-button", form: { class: "sign-out-form" } do %>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path>
+              </svg>
+              <span>Sign Out</span>
+            <% end %>
+          </div>
+        <% end %>
+      </div>
+    </header>
     <%= yield %>
   </body>
 </html>
