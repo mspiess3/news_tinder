@@ -1,4 +1,5 @@
 class NewsArticle < ApplicationRecord
+  belongs_to :news_source, optional: true
   serialize :openai_category_scores, coder: JSON
   
   # Categories for OpenAI scoring (scores 0-100)
@@ -10,4 +11,8 @@ class NewsArticle < ApplicationRecord
     climate medicine law media gaming music art literature religion
     human_rights immigration labor agriculture retail manufacturing
   ].freeze
+  
+  def source_credibility
+    news_source&.credibility_score || 50
+  end
 end

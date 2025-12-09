@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2025_12_08_080000) do
+ActiveRecord::Schema[8.1].define(version: 2025_12_08_091000) do
   create_table "news_articles", force: :cascade do |t|
     t.string "article_name"
     t.text "article_summary"
@@ -19,6 +19,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_08_080000) do
     t.string "author"
     t.text "content"
     t.datetime "created_at", null: false
+    t.integer "news_source_id"
     t.text "openai_category_scores"
     t.datetime "published_at"
     t.string "source_id"
@@ -26,8 +27,19 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_08_080000) do
     t.datetime "updated_at", null: false
     t.string "url_to_image"
     t.index ["article_url"], name: "index_news_articles_on_article_url", unique: true
+    t.index ["news_source_id"], name: "index_news_articles_on_news_source_id"
     t.index ["published_at"], name: "index_news_articles_on_published_at"
     t.index ["source_id"], name: "index_news_articles_on_source_id"
+  end
+
+  create_table "news_sources", force: :cascade do |t|
+    t.datetime "created_at", null: false
+    t.integer "credibility_score", default: 50, null: false
+    t.string "name", null: false
+    t.string "source_id", null: false
+    t.datetime "updated_at", null: false
+    t.index ["credibility_score"], name: "index_news_sources_on_credibility_score"
+    t.index ["source_id"], name: "index_news_sources_on_source_id", unique: true
   end
 
   create_table "swipes", force: :cascade do |t|
@@ -69,6 +81,7 @@ ActiveRecord::Schema[8.1].define(version: 2025_12_08_080000) do
     t.index ["reset_password_token"], name: "index_users_on_reset_password_token", unique: true
   end
 
+  add_foreign_key "news_articles", "news_sources"
   add_foreign_key "swipes", "news_articles"
   add_foreign_key "swipes", "users"
   add_foreign_key "user_preferences", "users"

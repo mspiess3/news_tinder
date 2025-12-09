@@ -15,10 +15,28 @@ class ArticleProcessor
     article.article_name = article_data['title']
     article.article_summary = article_data['description']
     article.author = article_data['author']
-    article.source_id = article_data.dig('source', 'id')
-    article.source_name = article_data.dig('source', 'name')
     article.url_to_image = article_data['urlToImage']
     article.content = article_data['content']
+    
+    # Find or create news source
+    source_id = article_data.dig('source', 'id')
+    source_name = article_data.dig('source', 'name')
+    
+    if source_id.present? || source_name.present?
+      identifier = source_id.presence || "name-#{source_name.parameterize}"
+      name = source_name.presence || source_id || "Unknown Source"
+      
+      news_source = NewsSource.find_or_create_by(source_id: identifier) do |s|
+        s.name = name
+        s.credibility_score = 50  # Default until scored
+      end
+      
+      article.news_source = news_source
+    end
+    
+    # Keep old columns for backward compatibility
+    article.source_id = source_id
+    article.source_name = source_name
     
     # Parse published_at date safely
     if article_data['publishedAt'].present?

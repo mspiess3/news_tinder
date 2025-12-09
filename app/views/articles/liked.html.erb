@@ -1,0 +1,60 @@
+<div class="liked-articles-container">
+  <div class="liked-articles-header">
+    <h1>Liked Articles</h1>
+    <%= link_to swipe_articles_path, class: "back-to-swipe-button" do %>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Back to Swipe
+    <% end %>
+  </div>
+  
+  <% if @liked_articles.any? %>
+    <div class="liked-articles-list">
+      <% @liked_articles.each do |item| %>
+        <% article = item[:article] %>
+        <div class="liked-article-row">
+          <div class="article-row-content">
+            <div class="article-row-header">
+              <h3 class="article-row-title">
+                <a href="<%= article.article_url %>" target="_blank" class="article-row-link">
+                  <%= article.article_name || 'Untitled Article' %>
+                </a>
+              </h3>
+              <div class="badges-container">
+                <% if article.source_name.present? %>
+                  <div class="info-badge source-badge">
+                    <span class="badge-text"><%= article.source_name %></span>
+                  </div>
+                <% end %>
+                <div class="info-badge credibility-badge">
+                  <span class="badge-text">SOURCE RANK: <%= item[:source_credibility] %>%</span>
+                </div>
+                <div class="info-badge preference-badge">
+                  <span class="badge-text">PREFERENCE: <%= item[:preference_match] %>%</span>
+                </div>
+                <% if article.published_at.present? %>
+                  <div class="info-badge date-badge">
+                    <span class="badge-text"><%= article.published_at.strftime("%B %d, %Y") %></span>
+                  </div>
+                <% end %>
+              </div>
+            </div>
+          </div>
+        </div>
+      <% end %>
+    </div>
+  <% else %>
+    <div class="no-liked-articles">
+      <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+      <h2>No Liked Articles Yet</h2>
+      <p>Start swiping to like articles!</p>
+      <%= link_to swipe_articles_path, class: "start-swiping-button" do %>
+        Start Swiping
+      <% end %>
+    </div>
+  <% end %>
+</div>
+

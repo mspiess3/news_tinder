@@ -22,6 +22,9 @@ gem 'devise'
 # HTTP client for API requests
 gem 'httparty'
 
+# OpenAI API client
+gem 'ruby-openai'
+
 # Environment variables
 gem 'dotenv-rails', groups: [:development, :production]
 

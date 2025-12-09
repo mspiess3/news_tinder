@@ -9,11 +9,18 @@ Rails.application.routes.draw do
     confirmation: 'confirmation',
     unlock: 'unlock'
   }, controllers: {
-    registrations: 'users/registrations'
+    registrations: 'users/registrations',
+    sessions: 'users/sessions'
   }
 
   # Preferences routes
   resource :preferences, only: [:edit, :update]
+  
+  # Swipe routes
+  get 'swipe', to: 'articles#swipe', as: 'swipe_articles'
+  get 'liked', to: 'articles#liked', as: 'liked_articles'
+  get 'articles/:id/read', to: 'articles#read', as: 'read_article'
+  resources :swipes, only: [:create]
 
   root "home#index"
 

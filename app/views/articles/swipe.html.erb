@@ -1,0 +1,250 @@
+<div class="swipe-container">
+  <div class="swipe-header">
+    <%= link_to liked_articles_path, class: "liked-articles-button" do %>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+      </svg>
+      <span>Liked Articles</span>
+    <% end %>
+    <%= button_to destroy_user_session_path, method: :delete, class: "sign-out-button", form: { class: "sign-out-form" } do %>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"></path>
+      </svg>
+      <span>Sign Out</span>
+    <% end %>
+  </div>
+  
+  <% if @article %>
+    <div class="swipe-layout">
+      <div class="swipe-button-left-wrapper">
+        <%= button_to swipes_path, params: { article_id: @article.id, reaction: 'left' }, 
+            method: :post, 
+            class: "swipe-button swipe-left",
+            form: { class: "swipe-form" } do %>
+          <svg class="swipe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          <span class="swipe-label">Pass</span>
+        <% end %>
+      </div>
+      
+      <div class="article-card-wrapper">
+        <div class="article-card">
+          <% if @article.url_to_image.present? %>
+            <div class="article-image-container">
+              <%= image_tag @article.url_to_image, alt: @article.article_name, class: "article-img" %>
+              <div class="image-overlay"></div>
+            </div>
+          <% end %>
+          
+          <div class="article-content-wrapper">
+            <div class="article-header">
+              <h1 class="article-title">
+                <a href="#" class="article-link" data-article-url="<%= @article.article_url %>" onclick="openArticleModal(event)">
+                  <%= @article.article_name || 'Untitled Article' %>
+                </a>
+              </h1>
+              <% if @article.source_name.present? %>
+                <div class="badges-container">
+                  <div class="info-badge source-badge">
+                    <span class="badge-text"><%= @article.source_name %></span>
+                  </div>
+                  <% if @article.news_source %>
+                    <div class="info-badge credibility-badge">
+                      <span class="badge-text">SOURCE RANK: <%= @article.source_credibility %>%</span>
+                    </div>
+                  <% end %>
+                  <div class="info-badge preference-badge">
+                    <span class="badge-text">PREFERENCE: <%= @preference_match_percentage %>%</span>
+                  </div>
+                  <% if @article.published_at.present? %>
+                    <div class="info-badge date-badge">
+                      <span class="badge-text"><%= @article.published_at.strftime("%B %d, %Y") %></span>
+                    </div>
+                  <% end %>
+                </div>
+              <% end %>
+            </div>
+            
+            <% if @article.article_summary.present? %>
+              <div class="article-description">
+                <p><%= @article.article_summary %></p>
+              </div>
+            <% end %>
+          </div>
+        </div>
+      </div>
+      
+      <div class="swipe-button-right-wrapper">
+        <%= button_to swipes_path, params: { article_id: @article.id, reaction: 'right' }, 
+            method: :post, 
+            class: "swipe-button swipe-right",
+            form: { class: "swipe-form" } do %>
+          <svg class="swipe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span class="swipe-label">Like</span>
+        <% end %>
+      </div>
+    </div>
+    
+    <!-- Article Modal -->
+    <div id="articleModal" class="article-modal">
+      <div class="modal-overlay" onclick="closeArticleModal()"></div>
+      <div class="modal-content">
+        <button class="modal-close" onclick="closeArticleModal()">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+        
+        <div id="iframeContainer" class="modal-iframe-container">
+          <div class="iframe-loading">
+            <div class="loading-spinner"></div>
+            <p>Loading article...</p>
+          </div>
+          <iframe 
+            id="articleIframe"
+            class="article-iframe"
+            frameborder="0"
+            allowfullscreen
+            onload="handleIframeLoad()"
+            onerror="handleIframeError()">
+          </iframe>
+        </div>
+        
+        <div id="articleFallback" class="article-fallback" style="display: none;">
+          <div class="fallback-content">
+            <% if @article.url_to_image.present? %>
+              <div class="fallback-image">
+                <%= image_tag @article.url_to_image, alt: @article.article_name %>
+              </div>
+            <% end %>
+            <h2 class="fallback-title"><%= @article.article_name %></h2>
+            <% if @article.author.present? %>
+              <p class="fallback-author">By <%= @article.author %></p>
+            <% end %>
+            <% if @article.content.present? %>
+              <div class="fallback-body">
+                <%= simple_format(@article.content.gsub(/\[\+\d+ chars\]/, '')) %>
+              </div>
+            <% elsif @article.article_summary.present? %>
+              <div class="fallback-body">
+                <p><%= @article.article_summary %></p>
+              </div>
+            <% end %>
+          </div>
+        </div>
+        
+        <div class="modal-footer">
+          <p class="iframe-note">This site may block embedded viewing.</p>
+          <a id="externalArticleLink" href="<%= @article.article_url %>" target="_blank" class="external-link-button">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6M15 3h6v6M10 14L21 3"/>
+            </svg>
+            Open Full Article in New Tab
+          </a>
+        </div>
+      </div>
+    </div>
+  <% else %>
+    <div class="no-articles">
+      <div class="no-articles-content">
+        <svg class="empty-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+        </svg>
+        <h2>All Caught Up!</h2>
+        <p>You've reviewed all available articles.</p>
+      </div>
+    </div>
+  <% end %>
+</div>
+
+<script>
+  let iframeLoadTimeout;
+  let iframeErrorDetected = false;
+  
+  function openArticleModal(event) {
+    event.preventDefault();
+    const articleUrl = event.currentTarget.getAttribute('data-article-url');
+    const modal = document.getElementById('articleModal');
+    const iframe = document.getElementById('articleIframe');
+    const iframeContainer = document.getElementById('iframeContainer');
+    const articleFallback = document.getElementById('articleFallback');
+    const externalLink = document.getElementById('externalArticleLink');
+    
+    if (modal && iframe && externalLink) {
+      // Reset state
+      iframeErrorDetected = false;
+      iframeContainer.style.display = 'block';
+      articleFallback.style.display = 'none';
+      iframe.style.display = 'none';
+      const loading = document.querySelector('.iframe-loading');
+      if (loading) loading.style.display = 'flex';
+      
+      // Set iframe source
+      iframe.src = articleUrl;
+      externalLink.href = articleUrl;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+      
+      // Set timeout to detect if iframe doesn't load
+      iframeLoadTimeout = setTimeout(function() {
+        if (!iframeErrorDetected) {
+          handleIframeError();
+        }
+      }, 5000); // 5 second timeout
+    }
+  }
+  
+  function handleIframeLoad() {
+    clearTimeout(iframeLoadTimeout);
+    const loading = document.querySelector('.iframe-loading');
+    const iframe = document.getElementById('articleIframe');
+    if (loading) loading.style.display = 'none';
+    if (iframe) iframe.style.display = 'block';
+  }
+  
+  function handleIframeError() {
+    iframeErrorDetected = true;
+    clearTimeout(iframeLoadTimeout);
+    
+    const iframeContainer = document.getElementById('iframeContainer');
+    const articleFallback = document.getElementById('articleFallback');
+    const loading = document.querySelector('.iframe-loading');
+    
+    if (loading) loading.style.display = 'none';
+    if (iframeContainer) iframeContainer.style.display = 'none';
+    if (articleFallback) articleFallback.style.display = 'block';
+  }
+  
+  function closeArticleModal() {
+    const modal = document.getElementById('articleModal');
+    const iframe = document.getElementById('articleIframe');
+    
+    if (modal && iframe) {
+      clearTimeout(iframeLoadTimeout);
+      modal.classList.remove('active');
+      iframe.src = '';
+      document.body.style.overflow = '';
+    }
+  }
+  
+  // Close modal on Escape key
+  document.addEventListener('keydown', function(event) {
+    if (event.key === 'Escape') {
+      closeArticleModal();
+    }
+  });
+  
+  // Try to detect iframe errors by checking for blocked content
+  window.addEventListener('message', function(event) {
+    // Some sites send messages when blocking iframe
+    if (event.data && typeof event.data === 'string' && event.data.includes('X-Frame-Options')) {
+      handleIframeError();
+    }
+  });
+</script>
+
