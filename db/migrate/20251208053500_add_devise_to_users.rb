@@ -2,8 +2,6 @@ class AddDeviseToUsers < ActiveRecord::Migration[7.0]
   def change
     change_table :users do |t|
 
-      ## Only add Devise columns you DO NOT already have
-
       t.string :reset_password_token
       t.datetime :reset_password_sent_at
 

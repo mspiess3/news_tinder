@@ -7,7 +7,7 @@ class PreferencesController < ApplicationController
   
   def update
     if @user_preference.update(preference_params)
-      redirect_to root_path, notice: 'Preferences updated successfully!'
+      redirect_to swipe_articles_path, notice: 'Preferences updated successfully!'
     else
       render :edit, status: :unprocessable_entity
     end

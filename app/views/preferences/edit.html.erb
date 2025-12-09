@@ -8,16 +8,22 @@
   <%= form_with model: @user_preference, url: preferences_path, local: true do |f| %>
     <div class="preferences-form">
       <% NewsArticle::CATEGORIES.each do |category| %>
+        <% 
+          # Handle both string and symbol keys from JSON deserialization
+          current_value = @user_preference.preference_vector[category.to_sym] || 
+                          @user_preference.preference_vector[category.to_s] || 
+                          50
+        %>
         <div class="preference-field">
           <%= f.label category.humanize, class: "preference-label" %>
           <div class="slider-container">
             <%= f.range_field category.to_sym, 
                 in: 0..100, 
-                value: @user_preference.preference_vector[category.to_sym] || 50,
+                value: current_value,
                 class: "preference-slider",
                 id: "preference_#{category}" %>
             <span class="slider-value" id="<%= category %>-value">
-              <%= @user_preference.preference_vector[category.to_sym] || 50 %>
+              <%= current_value %>
             </span>
           </div>
         </div>

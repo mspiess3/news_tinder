@@ -16,6 +16,9 @@ Rails.application.routes.draw do
   # Preferences routes
   resource :preferences, only: [:edit, :update]
   
+  # Profile route
+  get 'profile', to: 'profiles#show', as: 'profile'
+  
   # Swipe routes
   get 'swipe', to: 'articles#swipe', as: 'swipe_articles'
   get 'liked', to: 'articles#liked', as: 'liked_articles'

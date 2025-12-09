@@ -1,0 +1,138 @@
+<div class="profile-container">
+  <div class="profile-header">
+    <h1>Profile</h1>
+    <%= link_to swipe_articles_path, class: "back-to-swipe-button" do %>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Back to Swipe
+    <% end %>
+  </div>
+
+  <div class="profile-tabs">
+    <button type="button" class="tab-button active" data-tab="account">Account</button>
+    <button type="button" class="tab-button" data-tab="preferences">Preferences</button>
+  </div>
+
+  <div class="tab-content active" id="account-tab">
+    <div class="profile-section">
+      <h2>Account Information</h2>
+      
+      <%= form_with model: @user, url: user_registration_path, method: :patch, local: true, class: "profile-form" do |f| %>
+        <div class="form-field">
+          <%= f.label :username, "Username", class: "form-label" %>
+          <%= f.text_field :username, class: "form-input", value: @user.username %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :email, "Email", class: "form-label" %>
+          <%= f.email_field :email, class: "form-input", value: @user.email %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :password, "New Password (leave blank if you don't want to change it)", class: "form-label" %>
+          <%= f.password_field :password, class: "form-input", autocomplete: "new-password" %>
+          <% if @minimum_password_length %>
+            <small class="form-hint">(<%= @minimum_password_length %> characters minimum)</small>
+          <% end %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :password_confirmation, "Confirm New Password", class: "form-label" %>
+          <%= f.password_field :password_confirmation, class: "form-input", autocomplete: "new-password" %>
+        </div>
+
+        <div class="form-field">
+          <%= f.label :current_password, "Current Password (we need your current password to confirm your changes)", class: "form-label" %>
+          <%= f.password_field :current_password, class: "form-input", autocomplete: "current-password" %>
+        </div>
+
+        <div class="form-actions">
+          <%= f.submit "Update Account", class: "btn-primary" %>
+        </div>
+      <% end %>
+    </div>
+  </div>
+
+  <div class="tab-content" id="preferences-tab">
+    <div class="profile-section">
+      <h2>Current Preferences</h2>
+      <p class="section-description">Your current preference scores for each category (0-100):</p>
+      
+      <div class="preferences-display">
+        <% NewsArticle::CATEGORIES.each do |category| %>
+          <% 
+            # Handle both string and symbol keys from JSON deserialization
+            score = @user_preference.preference_vector[category.to_sym] || 
+                    @user_preference.preference_vector[category.to_s] || 
+                    50
+            # Round to nearest whole number for display
+            rounded_score = score.to_f.round
+          %>
+          <div class="preference-display-item">
+            <div class="preference-label-display">
+              <span><%= category.humanize %></span>
+              <span class="preference-value-display">
+                <%= rounded_score %>
+              </span>
+            </div>
+            <div class="preference-bar-container">
+              <div class="preference-bar" style="width: <%= rounded_score %>%"></div>
+            </div>
+          </div>
+        <% end %>
+      </div>
+
+      <div class="form-actions">
+        <%= link_to "Edit Preferences", edit_preferences_path, class: "btn-primary" %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function setupProfileTabs() {
+    const tabButtons = document.querySelectorAll('.tab-button');
+    
+    tabButtons.forEach(function(button) {
+      // Remove any existing click handlers by cloning
+      const newButton = button.cloneNode(true);
+      button.parentNode.replaceChild(newButton, button);
+      
+      newButton.addEventListener('click', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        
+        const targetTab = this.getAttribute('data-tab');
+        if (!targetTab) return;
+
+        // Remove active class from all buttons and contents
+        document.querySelectorAll('.tab-button').forEach(function(btn) {
+          btn.classList.remove('active');
+        });
+        document.querySelectorAll('.tab-content').forEach(function(content) {
+          content.classList.remove('active');
+        });
+
+        // Add active class to clicked button and corresponding content
+        this.classList.add('active');
+        const targetContent = document.getElementById(targetTab + '-tab');
+        if (targetContent) {
+          targetContent.classList.add('active');
+        }
+      });
+    });
+  }
+
+  // Run on initial load
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', setupProfileTabs);
+  } else {
+    setupProfileTabs();
+  }
+
+  // Run on Turbo navigation
+  document.addEventListener('turbo:load', setupProfileTabs);
+  document.addEventListener('turbo:render', setupProfileTabs);
+</script>
+
