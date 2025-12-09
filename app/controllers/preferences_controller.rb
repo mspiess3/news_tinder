@@ -22,9 +22,22 @@ class PreferencesController < ApplicationController
   def preference_params
     # Build preference_vector hash from form params
     permitted = params.require(:user_preference).permit(NewsArticle::CATEGORIES.map(&:to_sym))
-    preference_vector = NewsArticle::CATEGORIES.each_with_object({}) do |category, hash|
+    
+    # Start with existing preference_vector to preserve values that aren't being updated
+    # Handle nil case safely - if preference_vector is nil, start with empty hash
+    existing_vector = (@user_preference.preference_vector&.dup) || {}
+    
+    # Only update categories that were actually submitted in the form
+    preference_vector = NewsArticle::CATEGORIES.each_with_object(existing_vector) do |category, hash|
       value = permitted[category.to_sym]
-      hash[category.to_sym] = value.present? ? value.to_f : 50.0
+      
+      # If value was submitted, use it; otherwise preserve existing value
+      if value.present?
+        hash[category.to_sym] = value.to_f
+      else
+        # Preserve existing value, handling both symbol and string keys from JSON
+        hash[category.to_sym] ||= hash[category.to_s] || 50.0
+      end
     end
     
     { preference_vector: preference_vector }

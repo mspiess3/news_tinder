@@ -10,8 +10,10 @@
       <% NewsArticle::CATEGORIES.each do |category| %>
         <% 
           # Handle both string and symbol keys from JSON deserialization
-          current_value = @user_preference.preference_vector[category.to_sym] || 
-                          @user_preference.preference_vector[category.to_s] || 
+          # Safely handle nil preference_vector
+          prefs = @user_preference.preference_vector || {}
+          current_value = prefs[category.to_sym] || 
+                          prefs[category.to_s] || 
                           50
         %>
         <div class="preference-field">

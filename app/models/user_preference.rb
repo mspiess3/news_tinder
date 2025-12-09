@@ -11,11 +11,13 @@ class UserPreference < ApplicationRecord
     weight_new = 1.0 / (liked_count + 1)
     weight_old = liked_count.to_f / (liked_count + 1)
     
-    new_vector = preference_vector.dup
+    # Handle nil case safely - if preference_vector is nil, start with empty hash
+    new_vector = (preference_vector&.dup) || {}
     # Handle both string and symbol keys from JSON
     article.openai_category_scores.each do |category, score|
       category_sym = category.to_sym
-      current_score = new_vector[category_sym] || 50.0
+      # Get current score, handling both symbol and string keys from JSON deserialization
+      current_score = new_vector[category_sym] || new_vector[category.to_s] || 50.0
       new_vector[category_sym] = (current_score * weight_old) + (score.to_f * weight_new)
     end
     

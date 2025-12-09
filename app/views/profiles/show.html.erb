@@ -63,8 +63,10 @@
         <% NewsArticle::CATEGORIES.each do |category| %>
           <% 
             # Handle both string and symbol keys from JSON deserialization
-            score = @user_preference.preference_vector[category.to_sym] || 
-                    @user_preference.preference_vector[category.to_s] || 
+            # Safely handle nil preference_vector
+            prefs = @user_preference.preference_vector || {}
+            score = prefs[category.to_sym] || 
+                    prefs[category.to_s] || 
                     50
             # Round to nearest whole number for display
             rounded_score = score.to_f.round
