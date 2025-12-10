@@ -66,7 +66,7 @@
     <div class="carousel-container">
       <div class="carousel-track">
         <!-- Article 1 -->
-        <div class="carousel-card active">
+        <div class="carousel-card">
           <div class="demo-badges">
             <span class="demo-badge">BLOOMBERG</span>
             <span class="demo-badge">SOURCE RANK: 85%</span>
@@ -112,6 +112,81 @@
           <h3 class="demo-title">China's ChemLex unveils in Singapore an AI-powered drug discovery lab run by robots</h3>
           <p class="demo-description">A groundbreaking pharmaceutical research facility opens in Singapore, utilizing artificial intelligence and robotics to accelerate drug discovery processes.</p>
         </div>
+        
+        <!-- Article 5 -->
+        <div class="carousel-card">
+          <div class="demo-badges">
+            <span class="demo-badge">TECHCRUNCH</span>
+            <span class="demo-badge">SOURCE RANK: 80%</span>
+            <span class="demo-badge">PREFERENCE: 91%</span>
+            <span class="demo-badge">DECEMBER 08, 2025</span>
+          </div>
+          <h3 class="demo-title">New quantum computing breakthrough could revolutionize data encryption</h3>
+          <p class="demo-description">Researchers achieve a major milestone in quantum computing that promises to transform how we secure digital communications and process complex algorithms.</p>
+        </div>
+        
+        <!-- Article 6 -->
+        <div class="carousel-card">
+          <div class="demo-badges">
+            <span class="demo-badge">BBC NEWS</span>
+            <span class="demo-badge">SOURCE RANK: 90%</span>
+            <span class="demo-badge">PREFERENCE: 87%</span>
+            <span class="demo-badge">DECEMBER 08, 2025</span>
+          </div>
+          <h3 class="demo-title">Climate summit reaches historic agreement on carbon reduction targets</h3>
+          <p class="demo-description">World leaders unite on unprecedented climate action plan, setting ambitious targets for carbon neutrality by 2040.</p>
+        </div>
+        
+        <!-- Article 7 -->
+        <div class="carousel-card">
+          <div class="demo-badges">
+            <span class="demo-badge">FORBES</span>
+            <span class="demo-badge">SOURCE RANK: 82%</span>
+            <span class="demo-badge">PREFERENCE: 83%</span>
+            <span class="demo-badge">DECEMBER 08, 2025</span>
+          </div>
+          <h3 class="demo-title">Startup ecosystem sees record-breaking investment quarter despite market uncertainty</h3>
+          <p class="demo-description">Venture capital firms pour billions into innovative startups, defying economic headwinds and signaling confidence in tech innovation.</p>
+        </div>
+        
+        <!-- Article 8 -->
+        <div class="carousel-card">
+          <div class="demo-badges">
+            <span class="demo-badge">REUTERS</span>
+            <span class="demo-badge">SOURCE RANK: 88%</span>
+            <span class="demo-badge">PREFERENCE: 89%</span>
+            <span class="demo-badge">DECEMBER 08, 2025</span>
+          </div>
+          <h3 class="demo-title">Global supply chain disruptions ease as shipping routes normalize</h3>
+          <p class="demo-description">International trade shows signs of recovery as major shipping lanes reopen and logistics networks stabilize after years of disruption.</p>
+        </div>
+        
+        <!-- Article 9 -->
+        <div class="carousel-card">
+          <div class="demo-badges">
+            <span class="demo-badge">THE GUARDIAN</span>
+            <span class="demo-badge">SOURCE RANK: 85%</span>
+            <span class="demo-badge">PREFERENCE: 86%</span>
+            <span class="demo-badge">DECEMBER 07, 2025</span>
+          </div>
+          <h3 class="demo-title">Breakthrough in renewable energy storage transforms grid reliability</h3>
+          <p class="demo-description">New battery technology promises to solve one of renewable energy's biggest challenges: storing power for use when the sun isn't shining or wind isn't blowing.</p>
+        </div>
+        
+        <!-- Article 10 -->
+        <div class="carousel-card">
+          <div class="demo-badges">
+            <span class="demo-badge">WIRED</span>
+            <span class="demo-badge">SOURCE RANK: 83%</span>
+            <span class="demo-badge">PREFERENCE: 94%</span>
+            <span class="demo-badge">DECEMBER 08, 2025</span>
+          </div>
+          <h3 class="demo-title">Neural interfaces achieve new milestone in brain-computer communication</h3>
+          <p class="demo-description">Scientists demonstrate unprecedented accuracy in translating brain signals to computer commands, opening new possibilities for assistive technology.</p>
+        </div>
+        
+        <!-- White space spacer at the end -->
+        <div class="carousel-spacer"></div>
       </div>
       
       <!-- Swipe Indicators -->
@@ -120,6 +195,12 @@
         <span class="indicator" data-slide="1"></span>
         <span class="indicator" data-slide="2"></span>
         <span class="indicator" data-slide="3"></span>
+        <span class="indicator" data-slide="4"></span>
+        <span class="indicator" data-slide="5"></span>
+        <span class="indicator" data-slide="6"></span>
+        <span class="indicator" data-slide="7"></span>
+        <span class="indicator" data-slide="8"></span>
+        <span class="indicator" data-slide="9"></span>
       </div>
     </div>
   </section>
@@ -166,72 +247,100 @@
 
 <script>
   document.addEventListener('DOMContentLoaded', function() {
-    const cards = document.querySelectorAll('.carousel-card');
+    const track = document.querySelector('.carousel-track');
+    const cards = document.querySelectorAll('.carousel-card:not(.carousel-spacer)');
     const indicators = document.querySelectorAll('.indicator');
-    let currentIndex = 0;
-    let isAnimating = false;
     
-    function showCard(index) {
-      if (isAnimating) return;
-      isAnimating = true;
-      
-      // Remove active class from current card
-      cards[currentIndex].classList.remove('active');
-      cards[currentIndex].classList.add('swiping-out');
-      
-      // Update indicators
-      indicators[currentIndex].classList.remove('active');
-      
-      // Move to next card
-      currentIndex = (index + 1) % cards.length;
-      
-      setTimeout(() => {
-        // Reset previous card
-        cards.forEach(card => {
-          card.classList.remove('swiping-out', 'swiping-in', 'active', 'prev', 'next');
-        });
-        
-        // Show new card
-        cards[currentIndex].classList.add('active', 'swiping-in');
-        indicators[currentIndex].classList.add('active');
-        
-        // Update prev/next states
-        const prevIndex = (currentIndex - 1 + cards.length) % cards.length;
-        const nextIndex = (currentIndex + 1) % cards.length;
-        cards[prevIndex].classList.add('prev');
-        cards[nextIndex].classList.add('next');
-        
-        setTimeout(() => {
-          cards[currentIndex].classList.remove('swiping-in');
-          isAnimating = false;
-        }, 600);
-      }, 300);
+    if (!track || cards.length === 0) return;
+    
+    const gap = 32; // gap between cards in pixels
+    const scrollSpeed = 0.8; // pixels per frame for smooth continuous scroll
+    let scrollPosition = 0;
+    let animationFrameId;
+    let isPaused = false;
+    
+    function getCardWidth() {
+      const firstCard = cards[0];
+      if (!firstCard) return 420;
+      return firstCard.offsetWidth;
     }
     
-    // Auto-rotate every 4 seconds
-    setInterval(() => {
-      showCard(currentIndex);
-    }, 4000);
+    function getTotalWidth() {
+      const cardWidth = getCardWidth();
+      const totalCardWidth = cardWidth + gap;
+      const cardsWidth = cards.length * totalCardWidth;
+      const spacerWidth = window.innerWidth; // White space at end
+      return cardsWidth + spacerWidth;
+    }
     
-    // Click indicators to jump to specific slide
+    function updateCarousel() {
+      const cardWidth = getCardWidth();
+      const totalCardWidth = cardWidth + gap;
+      const totalWidth = getTotalWidth();
+      
+      // Update transform for smooth scrolling
+      track.style.transform = `translateX(${-scrollPosition}px)`;
+      
+      // Update indicators based on which card is most visible
+      const visibleIndex = Math.round(scrollPosition / totalCardWidth);
+      indicators.forEach((indicator, index) => {
+        const realIndex = visibleIndex % cards.length;
+        if (index === realIndex) {
+          indicator.classList.add('active');
+        } else {
+          indicator.classList.remove('active');
+        }
+      });
+    }
+    
+    function animate() {
+      if (isPaused) {
+        animationFrameId = requestAnimationFrame(animate);
+        return;
+      }
+      
+      const totalWidth = getTotalWidth();
+      
+      // Continuously scroll
+      scrollPosition += scrollSpeed;
+      
+      // When we reach the end (including spacer), loop back to start
+      if (scrollPosition >= totalWidth) {
+        scrollPosition = 0;
+      }
+      
+      updateCarousel();
+      animationFrameId = requestAnimationFrame(animate);
+    }
+    
+    // Start continuous animation
+    animate();
+    
+    // Click indicators to jump to specific slide (pause briefly, then resume)
     indicators.forEach((indicator, index) => {
       indicator.addEventListener('click', () => {
-        if (index !== currentIndex && !isAnimating) {
-          currentIndex = index - 1;
-          showCard(currentIndex);
-        }
+        const cardWidth = getCardWidth();
+        const totalCardWidth = cardWidth + gap;
+        scrollPosition = index * totalCardWidth;
+        updateCarousel();
+        isPaused = true;
+        setTimeout(() => {
+          isPaused = false;
+        }, 2000);
       });
     });
     
-    // Initialize
-    cards.forEach((card, index) => {
-      if (index === 0) {
-        card.classList.add('active');
-      } else if (index === 1) {
-        card.classList.add('next');
-      } else if (index === cards.length - 1) {
-        card.classList.add('prev');
-      }
+    // Handle window resize
+    let resizeTimer;
+    window.addEventListener('resize', () => {
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => {
+        // Maintain scroll position proportion
+        const oldTotalWidth = getTotalWidth();
+        const ratio = scrollPosition / oldTotalWidth;
+        scrollPosition = ratio * getTotalWidth();
+        updateCarousel();
+      }, 250);
     });
   });
 </script>

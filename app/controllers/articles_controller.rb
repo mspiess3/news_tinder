@@ -5,32 +5,47 @@ class ArticlesController < ApplicationController
     # Get user preferences
     user_prefs = current_user.user_preference&.preference_vector || {}
     
-    # Get articles user hasn't swiped on yet
-    swiped_article_ids = current_user.swipes.pluck(:news_article_id)
-    available_articles = NewsArticle.where.not(id: swiped_article_ids)
-                                   .where.not(openai_category_scores: nil)
-                                   .where.not(openai_category_scores: '')
+    # Initialize default value
+    @from_specific_article = false
     
-    if available_articles.empty?
-      redirect_to root_path, notice: "You've swiped on all available articles!"
-      return
+    # Check if a specific article was requested (from public feed)
+    if params[:article_id].present?
+      @article = NewsArticle.find_by(id: params[:article_id])
+      if @article.nil? || (@article.openai_category_scores.blank? || @article.openai_category_scores == '')
+        redirect_to swipe_articles_path, alert: 'Article not found or not available.'
+        return
+      end
+      # Store that we're viewing a specific article (not the algorithm feed)
+      @from_specific_article = true
+    else
+      # Default behavior: use algorithm to find best match
+      # Get articles user hasn't swiped on yet
+      swiped_article_ids = current_user.swipes.pluck(:news_article_id)
+      available_articles = NewsArticle.where.not(id: swiped_article_ids)
+                                     .where.not(openai_category_scores: nil)
+                                     .where.not(openai_category_scores: '')
+      
+      if available_articles.empty?
+        redirect_to root_path, notice: "You've swiped on all available articles!"
+        return
+      end
+      
+      # Calculate match score for each article and find the best match
+      articles_array = available_articles.to_a
+      @article = articles_array.max_by do |article|
+        calculate_match_score(article, user_prefs)
+      end
+      
+      # Fallback to random if no preferences set or no match found (shouldn't happen, but safety check)
+      @article ||= articles_array.sample
     end
-    
-    # Calculate match score for each article and find the best match
-    articles_array = available_articles.to_a
-    @article = articles_array.max_by do |article|
-      calculate_match_score(article, user_prefs)
-    end
-    
-    # Fallback to random if no preferences set or no match found (shouldn't happen, but safety check)
-    @article ||= articles_array.sample
     
     # Calculate preference match percentage for display
     @preference_match_percentage = @article ? calculate_preference_match(@article, user_prefs) : 0
     
-    # Load comments for the current article
+    # Load comments for the current article (including replies)
     if @article
-      @comments = @article.comments.top_level.includes(:user, comment_reactions: :user).recent
+      @comments = @article.comments.top_level.includes(:user, :replies, comment_reactions: :user, replies: [:user, :comment_reactions]).recent
       @comment = @article.comments.build
     end
   end

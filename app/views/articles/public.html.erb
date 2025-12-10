@@ -22,51 +22,53 @@
       <div class="public-articles-list">
         <% @top_liked_with_stats.each_with_index do |item, index| %>
           <% article = item[:article] %>
-          <div class="public-article-row">
-            <div class="rank-badge">
-              <span class="rank-number"><%= index + 1 %></span>
-            </div>
-            <div class="article-row-content">
-              <div class="article-row-header">
-                <h3 class="article-row-title">
-                  <a href="<%= article.article_url %>" target="_blank" class="article-row-link">
-                    <%= article.article_name || 'Untitled Article' %>
-                  </a>
-                </h3>
-                <div class="badges-container">
-                  <% if article.source_name.present? %>
-                    <div class="info-badge source-badge">
-                      <span class="badge-text"><%= article.source_name %></span>
-                    </div>
-                  <% end %>
-                  <div class="info-badge credibility-badge">
-                    <span class="badge-text">SOURCE RANK: <%= item[:source_credibility] %>%</span>
-                  </div>
-                  <div class="info-badge stats-badge">
-                    <span class="badge-text">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                      </svg>
-                      <%= item[:likes_count] %> likes
+          <%= link_to swipe_articles_path(article_id: article.id), class: "public-article-row-link" do %>
+            <div class="public-article-row">
+              <div class="rank-badge">
+                <span class="rank-number"><%= index + 1 %></span>
+              </div>
+              <div class="article-row-content">
+                <div class="article-row-header">
+                  <h3 class="article-row-title">
+                    <span class="article-row-link">
+                      <%= article.article_name || 'Untitled Article' %>
                     </span>
-                  </div>
-                  <div class="info-badge stats-badge">
-                    <span class="badge-text">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                      </svg>
-                      <%= item[:comments_count] %> comments
-                    </span>
-                  </div>
-                  <% if article.published_at.present? %>
-                    <div class="info-badge date-badge">
-                      <span class="badge-text"><%= article.published_at.strftime("%B %d, %Y") %></span>
+                  </h3>
+                  <div class="badges-container">
+                    <% if article.source_name.present? %>
+                      <div class="info-badge source-badge">
+                        <span class="badge-text"><%= article.source_name %></span>
+                      </div>
+                    <% end %>
+                    <div class="info-badge credibility-badge">
+                      <span class="badge-text">SOURCE RANK: <%= item[:source_credibility] %>%</span>
                     </div>
-                  <% end %>
+                    <div class="info-badge stats-badge">
+                      <span class="badge-text">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        <%= item[:likes_count] %> likes
+                      </span>
+                    </div>
+                    <div class="info-badge stats-badge">
+                      <span class="badge-text">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        <%= item[:comments_count] %> comments
+                      </span>
+                    </div>
+                    <% if article.published_at.present? %>
+                      <div class="info-badge date-badge">
+                        <span class="badge-text"><%= article.published_at.strftime("%B %d, %Y") %></span>
+                      </div>
+                    <% end %>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          <% end %>
         <% end %>
       </div>
     <% else %>
@@ -89,51 +91,53 @@
       <div class="public-articles-list">
         <% @top_commented_with_stats.each_with_index do |item, index| %>
           <% article = item[:article] %>
-          <div class="public-article-row">
-            <div class="rank-badge">
-              <span class="rank-number"><%= index + 1 %></span>
-            </div>
-            <div class="article-row-content">
-              <div class="article-row-header">
-                <h3 class="article-row-title">
-                  <a href="<%= article.article_url %>" target="_blank" class="article-row-link">
-                    <%= article.article_name || 'Untitled Article' %>
-                  </a>
-                </h3>
-                <div class="badges-container">
-                  <% if article.source_name.present? %>
-                    <div class="info-badge source-badge">
-                      <span class="badge-text"><%= article.source_name %></span>
-                    </div>
-                  <% end %>
-                  <div class="info-badge credibility-badge">
-                    <span class="badge-text">SOURCE RANK: <%= item[:source_credibility] %>%</span>
-                  </div>
-                  <div class="info-badge stats-badge">
-                    <span class="badge-text">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
-                      </svg>
-                      <%= item[:likes_count] %> likes
+          <%= link_to swipe_articles_path(article_id: article.id), class: "public-article-row-link" do %>
+            <div class="public-article-row">
+              <div class="rank-badge">
+                <span class="rank-number"><%= index + 1 %></span>
+              </div>
+              <div class="article-row-content">
+                <div class="article-row-header">
+                  <h3 class="article-row-title">
+                    <span class="article-row-link">
+                      <%= article.article_name || 'Untitled Article' %>
                     </span>
-                  </div>
-                  <div class="info-badge stats-badge">
-                    <span class="badge-text">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
-                      </svg>
-                      <%= item[:comments_count] %> comments
-                    </span>
-                  </div>
-                  <% if article.published_at.present? %>
-                    <div class="info-badge date-badge">
-                      <span class="badge-text"><%= article.published_at.strftime("%B %d, %Y") %></span>
+                  </h3>
+                  <div class="badges-container">
+                    <% if article.source_name.present? %>
+                      <div class="info-badge source-badge">
+                        <span class="badge-text"><%= article.source_name %></span>
+                      </div>
+                    <% end %>
+                    <div class="info-badge credibility-badge">
+                      <span class="badge-text">SOURCE RANK: <%= item[:source_credibility] %>%</span>
                     </div>
-                  <% end %>
+                    <div class="info-badge stats-badge">
+                      <span class="badge-text">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        <%= item[:likes_count] %> likes
+                      </span>
+                    </div>
+                    <div class="info-badge stats-badge">
+                      <span class="badge-text">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                          <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        <%= item[:comments_count] %> comments
+                      </span>
+                    </div>
+                    <% if article.published_at.present? %>
+                      <div class="info-badge date-badge">
+                        <span class="badge-text"><%= article.published_at.strftime("%B %d, %Y") %></span>
+                      </div>
+                    <% end %>
+                  </div>
                 </div>
               </div>
             </div>
-          </div>
+          <% end %>
         <% end %>
       </div>
     <% else %>

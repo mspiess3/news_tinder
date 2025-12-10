@@ -1,28 +1,32 @@
 <div class="swipe-container">
   <% if @article %>
-    <!-- Fixed Position Buttons -->
-    <div class="swipe-button-left-wrapper">
-      <%= button_to swipes_path, params: { article_id: @article.id, reaction: 'left' }, 
+    <!-- Full Screen Split Areas -->
+    <div class="swipe-split-left">
+      <%= button_to swipes_path, params: { article_id: @article.id, reaction: 'left', from_specific: (@from_specific_article ? 'true' : 'false') }, 
           method: :post, 
-          class: "swipe-button swipe-left",
-          form: { class: "swipe-form" } do %>
-        <svg class="swipe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <line x1="18" y1="6" x2="6" y2="18"></line>
-          <line x1="6" y1="6" x2="18" y2="18"></line>
-        </svg>
-        <span class="swipe-label">Pass</span>
+          class: "swipe-split-button swipe-split-pass",
+          form: { class: "swipe-split-form" } do %>
+        <div class="swipe-split-content">
+          <svg class="swipe-split-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+          <span class="swipe-split-label">PASS</span>
+        </div>
       <% end %>
     </div>
     
-    <div class="swipe-button-right-wrapper">
-      <%= button_to swipes_path, params: { article_id: @article.id, reaction: 'right' }, 
+    <div class="swipe-split-right">
+      <%= button_to swipes_path, params: { article_id: @article.id, reaction: 'right', from_specific: (@from_specific_article ? 'true' : 'false') }, 
           method: :post, 
-          class: "swipe-button swipe-right",
-          form: { class: "swipe-form" } do %>
-        <svg class="swipe-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-          <polyline points="20 6 9 17 4 12"></polyline>
-        </svg>
-        <span class="swipe-label">Like</span>
+          class: "swipe-split-button swipe-split-like",
+          form: { class: "swipe-split-form" } do %>
+        <div class="swipe-split-content">
+          <svg class="swipe-split-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <polyline points="20 6 9 17 4 12"></polyline>
+          </svg>
+          <span class="swipe-split-label">LIKE</span>
+        </div>
       <% end %>
     </div>
     
@@ -110,64 +114,7 @@
             <div class="comments-list-swipe">
               <% if @comments.any? %>
                 <% @comments.each do |comment| %>
-                  <div class="comment-item-swipe" data-comment-id="<%= comment.id %>">
-                    <div class="comment-avatar-swipe">
-                      <div class="avatar-circle-swipe">
-                        <%= comment.user.username&.first&.upcase || comment.user.email&.first&.upcase || "U" %>
-                      </div>
-                    </div>
-                    <div class="comment-content-swipe">
-                      <div class="comment-header-swipe">
-                        <span class="comment-author-swipe">
-                          <%= comment.user.username || comment.user.email.split('@').first %>
-                        </span>
-                        <span class="comment-time-swipe">
-                          <%= time_ago_in_words(comment.created_at) %> ago
-                        </span>
-                      </div>
-                      <div class="comment-body-swipe">
-                        <%= simple_format(comment.body) %>
-                      </div>
-                      <div class="comment-footer-swipe">
-                        <!-- Reaction Buttons -->
-                        <div class="comment-reactions-swipe">
-                          <%= button_to news_article_comment_comment_reactions_path(@article, comment, reaction: 'like'), 
-                              method: :post,
-                              class: "reaction-btn #{'reaction-btn-active' if comment.liked_by?(current_user)}",
-                              form: { class: "reaction-form" } do %>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                              <path d="M14 9V5a3 3 0 0 0-6 0v4M7 9h14l-1 7H8l-1-7z"/>
-                            </svg>
-                            <span class="reaction-count"><%= comment.likes_count %></span>
-                          <% end %>
-                          
-                          <%= button_to news_article_comment_comment_reactions_path(@article, comment, reaction: 'dislike'), 
-                              method: :post,
-                              class: "reaction-btn reaction-btn-down #{'reaction-btn-active' if comment.disliked_by?(current_user)}",
-                              form: { class: "reaction-form" } do %>
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                              <path d="M10 15v4a3 3 0 0 0 6 0v-4M7 15H3l1-7h14l1 7H7z"/>
-                            </svg>
-                            <span class="reaction-count"><%= comment.dislikes_count %></span>
-                          <% end %>
-                        </div>
-                        
-                        <% if comment.user == current_user %>
-                          <%= button_to news_article_comment_path(@article, comment), 
-                              method: :delete,
-                              class: "comment-delete-btn-swipe",
-                              data: { confirm: "Delete this comment?" },
-                              form: { class: "delete-comment-form-swipe" },
-                              params: { news_article_id: @article.id } do %>
-                            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                              <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
-                            </svg>
-                            Delete
-                          <% end %>
-                        <% end %>
-                      </div>
-                    </div>
-                  </div>
+                  <%= render partial: 'comments/comment', locals: { comment: comment, article: @article, current_user: current_user } %>
                 <% end %>
               <% else %>
                 <div class="no-comments-swipe">
@@ -340,6 +287,18 @@
     }
   });
   
+  // Toggle reply form
+  function toggleReplyForm(commentId) {
+    const form = document.getElementById('reply-form-' + commentId);
+    if (form) {
+      form.style.display = form.style.display === 'none' ? 'block' : 'none';
+      if (form.style.display === 'block') {
+        const textarea = form.querySelector('.reply-textarea-swipe');
+        if (textarea) textarea.focus();
+      }
+    }
+  }
+  
   // Character counter for comment textarea
   document.addEventListener('DOMContentLoaded', function() {
     const textarea = document.querySelector('.comment-textarea-swipe');
@@ -359,6 +318,29 @@
         }
       });
     }
+    
+    // Character counter for reply textareas
+    document.querySelectorAll('.reply-textarea-swipe').forEach(function(textarea) {
+      const formContainer = textarea.closest('[id^="reply-form-"]');
+      if (!formContainer) return;
+      const commentId = formContainer.id.replace('reply-form-', '');
+      const charCount = document.querySelector('.reply-char-count-' + commentId);
+      
+      if (charCount) {
+        textarea.addEventListener('input', function() {
+          const length = this.value.length;
+          charCount.textContent = `${length} / 5000`;
+          
+          if (length > 4500) {
+            charCount.style.color = '#ff6b6b';
+          } else if (length > 4000) {
+            charCount.style.color = '#ffab40';
+          } else {
+            charCount.style.color = 'rgba(255, 255, 255, 0.6)';
+          }
+        });
+      }
+    });
   });
 </script>
 

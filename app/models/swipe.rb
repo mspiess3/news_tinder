@@ -27,6 +27,7 @@ class Swipe < ApplicationRecord
   end
   
   def update_user_preferences
-    user.user_preference.update_from_liked_article(news_article)
+    pref = user.user_preference || user.create_user_preference
+    pref.update_from_liked_article(news_article)
   end
 end

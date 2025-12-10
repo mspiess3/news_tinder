@@ -1,0 +1,94 @@
+<div class="comment-item-swipe <%= 'comment-reply' if comment.parent_id.present? %>" data-comment-id="<%= comment.id %>">
+  <div class="comment-avatar-swipe">
+    <div class="avatar-circle-swipe">
+      <%= comment.user.username&.first&.upcase || comment.user.email&.first&.upcase || "U" %>
+    </div>
+  </div>
+  <div class="comment-content-swipe">
+    <div class="comment-header-swipe">
+      <span class="comment-author-swipe">
+        <%= comment.user.username || comment.user.email.split('@').first %>
+      </span>
+      <span class="comment-time-swipe">
+        <%= time_ago_in_words(comment.created_at) %> ago
+      </span>
+    </div>
+    <div class="comment-body-swipe">
+      <%= simple_format(comment.body) %>
+    </div>
+    <div class="comment-footer-swipe">
+      <!-- Reaction Buttons -->
+      <div class="comment-reactions-swipe">
+        <%= button_to news_article_comment_comment_reactions_path(article, comment, reaction: 'like'), 
+            method: :post,
+            class: "reaction-btn #{'reaction-btn-active' if comment.liked_by?(current_user)}",
+            form: { class: "reaction-form" } do %>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M14 9V5a3 3 0 0 0-6 0v4M7 9h14l-1 7H8l-1-7z"/>
+          </svg>
+          <span class="reaction-count"><%= comment.likes_count %></span>
+        <% end %>
+        
+        <%= button_to news_article_comment_comment_reactions_path(article, comment, reaction: 'dislike'), 
+            method: :post,
+            class: "reaction-btn reaction-btn-down #{'reaction-btn-active' if comment.disliked_by?(current_user)}",
+            form: { class: "reaction-form" } do %>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 15v4a3 3 0 0 0 6 0v-4M7 15H3l1-7h14l1 7H7z"/>
+          </svg>
+          <span class="reaction-count"><%= comment.dislikes_count %></span>
+        <% end %>
+        
+        <!-- Reply Button -->
+        <button type="button" class="reply-btn-swipe" onclick="toggleReplyForm(<%= comment.id %>)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+          </svg>
+          Reply
+        </button>
+      </div>
+      
+      <% if comment.user == current_user %>
+        <%= button_to news_article_comment_path(article, comment), 
+            method: :delete,
+            class: "comment-delete-btn-swipe",
+            data: { confirm: "Delete this comment?" },
+            form: { class: "delete-comment-form-swipe" },
+            params: { news_article_id: article.id } do %>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+          </svg>
+          Delete
+        <% end %>
+      <% end %>
+    </div>
+    
+    <!-- Reply Form (initially hidden) -->
+    <div id="reply-form-<%= comment.id %>" class="reply-form-container-swipe" style="display: none;">
+      <%= form_with url: news_article_comments_path(article), model: article.comments.build, class: "reply-form-swipe", local: true do |f| %>
+        <%= f.hidden_field :parent_id, value: comment.id %>
+        <div class="reply-input-wrapper-swipe">
+          <%= f.text_area :body, 
+              placeholder: "Write a reply...", 
+              class: "reply-textarea-swipe",
+              rows: 2,
+              maxlength: 5000 %>
+          <div class="reply-actions-swipe">
+            <span class="reply-char-count-<%= comment.id %> char-count-swipe">0 / 5000</span>
+            <%= f.submit "Post Reply", class: "reply-submit-btn-swipe" %>
+            <button type="button" class="reply-cancel-btn-swipe" onclick="toggleReplyForm(<%= comment.id %>)">Cancel</button>
+          </div>
+        </div>
+      <% end %>
+    </div>
+    
+    <!-- Nested Replies -->
+    <% if comment.replies.any? %>
+      <div class="comment-replies-swipe">
+        <% comment.replies.includes(:user, :comment_reactions).order(created_at: :asc).each do |reply| %>
+          <%= render partial: 'comments/comment', locals: { comment: reply, article: article, current_user: current_user } %>
+        <% end %>
+      </div>
+    <% end %>
+  </div>
+</div>

@@ -6,7 +6,7 @@
 
 body {
   font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-  background: linear-gradient(135deg, #fd5068 0%, #ff8a80 50%, #ffab40 100%);
+  background: linear-gradient(90deg, #d6394f 0%, #d64256 8%, #d84c5e 16%, #dc5667 24%, #e0606f 32%, #e46a78 40%, #e87581 48%, #ec7f8a 56%, #f08993 64%, #f4939c 72%, #f89da5 80%, #fca7ae 88%, #e8902d 100%);
   background-attachment: fixed;
   min-height: 100vh;
   color: #333;
@@ -16,16 +16,17 @@ body {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 1000;
+  z-index: 1001;
   width: 100%;
   padding: 16px 20px;
-  background: rgba(255, 255, 255, 0.1);
+  background: rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
   box-shadow: 
-    0 4px 16px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 4px 16px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  pointer-events: auto;
 }
 
 .site-header-content {
@@ -221,26 +222,33 @@ h2 {
 }
 
 #error_explanation {
-  background: rgba(255, 255, 255, 0.95);
+  background: rgba(255, 107, 107, 0.15);
+  border: 1px solid rgba(255, 107, 107, 0.3);
   border-radius: 8px;
   padding: 16px;
   margin-bottom: 20px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
 }
 
 #error_explanation h2 {
-  color: #fd5068;
-  font-size: 18px;
+  color: #ff6b6b;
+  font-size: 16px;
+  font-weight: 600;
   margin-bottom: 10px;
+  margin-top: 0;
 }
 
 #error_explanation ul {
   list-style: none;
-  color: #333;
+  color: rgba(255, 255, 255, 0.9);
+  margin: 0;
+  padding: 0;
 }
 
 #error_explanation li {
-  margin-bottom: 5px;
+  margin-bottom: 8px;
+  padding-left: 0;
 }
 
 a {
@@ -529,6 +537,9 @@ a:hover {
   max-width: 900px;
   margin: 0 auto;
   width: 100%;
+  position: relative;
+  z-index: 999;
+  pointer-events: auto;
 }
 
 .article-and-comments-wrapper {
@@ -541,26 +552,181 @@ a:hover {
   margin: 0 auto;
 }
 
-.swipe-button-left-wrapper {
+/* Full Screen Split Swipe Areas */
+.swipe-split-left {
   position: fixed;
-  left: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1000;
+  left: 40px;
+  top: 0;
+  width: calc(50vw - 250px);
+  min-width: 200px;
+  height: 100vh;
+  z-index: 998;
+  pointer-events: none;
+  border-right: none;
+  padding-right: 60px;
+  background: linear-gradient(to right, rgba(255, 107, 107, 0.05) 0%, rgba(255, 107, 107, 0.03) 60%, transparent 100%);
+}
+
+.swipe-split-right {
+  position: fixed;
+  right: 40px;
+  top: 0;
+  width: calc(50vw - 250px);
+  min-width: 200px;
+  height: 100vh;
+  z-index: 998;
+  pointer-events: none;
+  padding-left: 60px;
+  border-left: none;
+  background: linear-gradient(to left, rgba(81, 207, 102, 0.05) 0%, rgba(81, 207, 102, 0.03) 60%, transparent 100%);
+}
+
+.swipe-split-form {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
   display: flex;
   align-items: center;
   justify-content: center;
 }
 
-.swipe-button-right-wrapper {
-  position: fixed;
-  right: 20px;
-  top: 50%;
-  transform: translateY(-50%);
-  z-index: 1000;
+.swipe-split-button {
+  width: 100%;
+  height: 100%;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   display: flex;
   align-items: center;
   justify-content: center;
+  position: relative;
+  pointer-events: auto;
+  padding: 0;
+}
+
+.swipe-split-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.05);
+  transition: background 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.swipe-split-pass::before {
+  background: rgba(255, 107, 107, 0.1);
+}
+
+.swipe-split-like::before {
+  background: rgba(81, 207, 102, 0.1);
+}
+
+.swipe-split-pass:hover::before {
+  background: rgba(255, 107, 107, 0.3);
+}
+
+.swipe-split-like:hover::before {
+  background: rgba(81, 207, 102, 0.3);
+}
+
+.swipe-split-pass:hover {
+  background: linear-gradient(to right, rgba(255, 107, 107, 0.15) 0%, transparent 100%);
+}
+
+.swipe-split-like:hover {
+  background: linear-gradient(to left, rgba(81, 207, 102, 0.15) 0%, transparent 100%);
+}
+
+.swipe-split-button:active::before {
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.swipe-split-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  opacity: 0.8;
+  transform: scale(1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+
+.swipe-split-button:hover .swipe-split-content {
+  opacity: 1;
+  transform: scale(1.15);
+}
+
+.swipe-split-button:active .swipe-split-content {
+  transform: scale(0.98);
+}
+
+.swipe-split-pass {
+  justify-content: flex-start;
+}
+
+.swipe-split-like {
+  justify-content: flex-end;
+}
+
+.swipe-split-pass .swipe-split-content {
+  padding-left: 0;
+  align-items: flex-end;
+  margin-right: auto;
+  margin-left: 60px;
+  padding-right: 40px;
+}
+
+.swipe-split-like .swipe-split-content {
+  padding-right: 0;
+  align-items: flex-start;
+  margin-left: auto;
+  margin-right: 60px;
+  padding-left: 40px;
+}
+
+.swipe-split-icon {
+  width: 120px;
+  height: 120px;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 8px 20px rgba(0, 0, 0, 0.6));
+}
+
+.swipe-split-pass .swipe-split-icon {
+  stroke: #ff6b6b;
+  color: #ff6b6b;
+}
+
+.swipe-split-like .swipe-split-icon {
+  stroke: #51cf66;
+  color: #51cf66;
+}
+
+.swipe-split-label {
+  font-size: 42px;
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 6px;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.7));
+  -webkit-text-stroke: 2px rgba(255, 255, 255, 0.3);
+}
+
+.swipe-split-pass .swipe-split-label {
+  color: #ff6b6b;
+}
+
+.swipe-split-like .swipe-split-label {
+  color: #51cf66;
 }
 
 .article-card-wrapper {
@@ -570,16 +736,16 @@ a:hover {
 }
 
 .article-card {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   overflow: hidden;
   box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.12),
-    0 2px 8px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
 }
@@ -587,9 +753,10 @@ a:hover {
 .article-card:hover {
   transform: translateY(-4px);
   box-shadow: 
-    0 12px 40px rgba(0, 0, 0, 0.16),
-    0 4px 12px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+    0 12px 40px rgba(0, 0, 0, 0.3),
+    0 4px 12px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  background: rgba(0, 0, 0, 0.3);
 }
 
 .article-image-container {
@@ -647,11 +814,11 @@ a:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(10px);
   padding: 8px 14px;
   border-radius: 50px;
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   font-size: 11px;
   font-weight: 600;
   letter-spacing: 0.3px;
@@ -666,19 +833,19 @@ a:hover {
 }
 
 .source-badge {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.2);
 }
 
 .credibility-badge {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.2);
 }
 
 .preference-badge {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.2);
 }
 
 .date-badge {
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.2);
 }
 
 .article-title {
@@ -718,7 +885,7 @@ a:hover {
 .article-actions {
   margin-top: 24px;
   padding-top: 20px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .read-comment-button {
@@ -726,9 +893,9 @@ a:hover {
   align-items: center;
   gap: 8px;
   padding: 12px 20px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 12px;
   color: rgba(255, 255, 255, 0.95);
   text-decoration: none;
@@ -736,17 +903,17 @@ a:hover {
   font-size: 14px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 
-    0 4px 12px rgba(0, 0, 0, 0.1),
+    0 4px 12px rgba(0, 0, 0, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
   letter-spacing: 0.3px;
 }
 
 .read-comment-button:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.25);
   transform: translateY(-2px);
   box-shadow: 
-    0 6px 16px rgba(0, 0, 0, 0.15),
+    0 6px 16px rgba(0, 0, 0, 0.25),
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
   color: white;
   text-decoration: none;
@@ -769,16 +936,16 @@ a:hover {
 
 /* Comments Section on Swipe Page */
 .comments-section-swipe {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-radius: 24px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 28px;
   box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.12),
-    0 2px 8px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 8px 32px rgba(0, 0, 0, 0.25),
+    0 2px 8px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
   transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   position: relative;
 }
@@ -786,7 +953,7 @@ a:hover {
 .comments-header-swipe {
   margin-bottom: 20px;
   padding-bottom: 16px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .comments-title-swipe {
@@ -829,9 +996,9 @@ a:hover {
 .comment-textarea-swipe {
   width: 100%;
   padding: 12px 16px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 12px;
   color: rgba(255, 255, 255, 0.95);
   font-size: 14px;
@@ -841,18 +1008,18 @@ a:hover {
   min-height: 60px;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 
-    0 2px 8px rgba(0, 0, 0, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
 }
 
 .comment-textarea-swipe:focus {
   outline: none;
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.2);
   box-shadow: 
-    0 4px 12px rgba(0, 0, 0, 0.1),
-    0 0 0 2px rgba(255, 255, 255, 0.08),
-    inset 0 1px 0 rgba(255, 255, 255, 0.12);
+    0 4px 12px rgba(0, 0, 0, 0.25),
+    0 0 0 2px rgba(255, 255, 255, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
 }
 
 .comment-textarea-swipe::placeholder {
@@ -876,9 +1043,9 @@ a:hover {
 
 .comment-submit-btn-swipe {
   padding: 8px 16px;
-  background: rgba(255, 255, 255, 0.12);
+  background: rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   border-radius: 10px;
   color: rgba(255, 255, 255, 0.95);
   font-size: 12px;
@@ -886,19 +1053,19 @@ a:hover {
   cursor: pointer;
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   box-shadow: 
-    0 2px 8px rgba(0, 0, 0, 0.1),
-    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    0 2px 8px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
   letter-spacing: 0.3px;
   text-transform: uppercase;
 }
 
 .comment-submit-btn-swipe:hover {
-  background: rgba(255, 255, 255, 0.2);
-  border-color: rgba(255, 255, 255, 0.35);
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.25);
   transform: translateY(-1px);
   box-shadow: 
-    0 4px 12px rgba(0, 0, 0, 0.12),
-    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+    0 4px 12px rgba(0, 0, 0, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
   color: white;
 }
 
@@ -937,7 +1104,7 @@ a:hover {
   display: flex;
   gap: 12px;
   padding: 12px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(0, 0, 0, 0.15);
   backdrop-filter: blur(8px);
   border-radius: 12px;
   border: 1px solid rgba(255, 255, 255, 0.08);
@@ -945,7 +1112,7 @@ a:hover {
 }
 
 .comment-item-swipe:hover {
-  background: rgba(255, 255, 255, 0.06);
+  background: rgba(0, 0, 0, 0.25);
   border-color: rgba(255, 255, 255, 0.12);
 }
 
@@ -1038,9 +1205,9 @@ a:hover {
   align-items: center;
   gap: 4px;
   padding: 6px 10px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.2);
   backdrop-filter: blur(8px);
-  border: 1px solid rgba(255, 255, 255, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.12);
   border-radius: 8px;
   color: rgba(255, 255, 255, 0.7);
   font-size: 12px;
@@ -1051,8 +1218,8 @@ a:hover {
 }
 
 .reaction-btn:hover {
-  background: rgba(255, 255, 255, 0.12);
-  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.3);
+  border-color: rgba(255, 255, 255, 0.2);
   color: rgba(255, 255, 255, 0.9);
   transform: translateY(-1px);
 }
@@ -1192,136 +1359,7 @@ a:hover {
   }
 }
 
-/* Modern Swipe Buttons */
-.swipe-form {
-  margin: 0;
-}
-
-.swipe-button {
-  width: 80px;
-  height: 80px;
-  border-radius: 50%;
-  border: none;
-  cursor: pointer;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 6px;
-  position: relative;
-  overflow: hidden;
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-}
-
-.swipe-button::before {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 0;
-  height: 0;
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.3);
-  transform: translate(-50%, -50%);
-  transition: width 0.6s, height 0.6s;
-}
-
-.swipe-button:hover::before {
-  width: 300px;
-  height: 300px;
-}
-
-.swipe-left {
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  color: #ff6b6b;
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.15),
-    0 4px 16px rgba(239, 68, 68, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-
-.swipe-left:hover {
-  background: rgba(255, 107, 107, 0.25);
-  border-color: rgba(255, 107, 107, 0.5);
-  color: #ff6b6b;
-  transform: scale(1.1) translateY(-2px);
-  box-shadow: 
-    0 12px 40px rgba(0, 0, 0, 0.2),
-    0 6px 20px rgba(239, 68, 68, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-
-.swipe-left:hover .swipe-icon {
-  stroke: #ff6b6b;
-}
-
-.swipe-left:hover .swipe-label {
-  color: #ff6b6b;
-}
-
-.swipe-right {
-  background: rgba(255, 255, 255, 0.12);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 2px solid rgba(255, 255, 255, 0.25);
-  color: #51cf66;
-  box-shadow: 
-    0 8px 32px rgba(0, 0, 0, 0.15),
-    0 4px 16px rgba(34, 197, 94, 0.3),
-    inset 0 1px 0 rgba(255, 255, 255, 0.3);
-}
-
-.swipe-right:hover {
-  background: rgba(81, 207, 102, 0.25);
-  border-color: rgba(81, 207, 102, 0.5);
-  color: #51cf66;
-  transform: scale(1.1) translateY(-2px);
-  box-shadow: 
-    0 12px 40px rgba(0, 0, 0, 0.2),
-    0 6px 20px rgba(34, 197, 94, 0.4),
-    inset 0 1px 0 rgba(255, 255, 255, 0.4);
-}
-
-.swipe-right:hover .swipe-icon {
-  stroke: #51cf66;
-}
-
-.swipe-right:hover .swipe-label {
-  color: #51cf66;
-}
-
-.swipe-button:active {
-  transform: scale(0.95);
-}
-
-.swipe-icon {
-  width: 28px;
-  height: 28px;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-  position: relative;
-  z-index: 1;
-  transition: transform 0.2s;
-}
-
-.swipe-button:hover .swipe-icon {
-  transform: scale(1.1);
-}
-
-.swipe-label {
-  font-size: 11px;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 1.2px;
-  position: relative;
-  z-index: 1;
-  color: inherit;
-}
+/* Modern Swipe Buttons - Legacy styles removed, using split design */
 
 .no-articles {
   text-align: center;
@@ -1357,12 +1395,38 @@ a:hover {
 
 /* Responsive adjustments */
 @media (max-width: 768px) {
-  .swipe-button-left-wrapper {
-    left: 16px;
+  .swipe-split-left {
+    left: 25px;
+    width: calc(50vw - 205px);
+    min-width: 150px;
+    padding-right: 30px;
   }
   
-  .swipe-button-right-wrapper {
-    right: 16px;
+  .swipe-split-right {
+    right: 25px;
+    width: calc(50vw - 205px);
+    min-width: 150px;
+    padding-left: 30px;
+  }
+  
+  .swipe-split-pass .swipe-split-content {
+    margin-left: 30px;
+    padding-right: 20px;
+  }
+  
+  .swipe-split-like .swipe-split-content {
+    margin-right: 30px;
+    padding-left: 20px;
+  }
+  
+  .swipe-split-icon {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .swipe-split-label {
+    font-size: 26px;
+    letter-spacing: 3px;
   }
   
   .article-and-comments-wrapper {
@@ -1388,14 +1452,38 @@ a:hover {
     height: 240px;
   }
   
-  .swipe-button {
-    width: 70px;
-    height: 70px;
+  .swipe-split-left {
+    left: 15px;
+    width: calc(50vw - 155px);
+    min-width: 120px;
+    padding-right: 20px;
   }
   
-  .swipe-icon {
-    width: 24px;
-    height: 24px;
+  .swipe-split-right {
+    right: 15px;
+    width: calc(50vw - 155px);
+    min-width: 120px;
+    padding-left: 20px;
+  }
+  
+  .swipe-split-pass .swipe-split-content {
+    margin-left: 20px;
+    padding-right: 15px;
+  }
+  
+  .swipe-split-like .swipe-split-content {
+    margin-right: 20px;
+    padding-left: 15px;
+  }
+  
+  .swipe-split-icon {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .swipe-split-label {
+    font-size: 20px;
+    letter-spacing: 2px;
   }
 }
 
@@ -1579,7 +1667,7 @@ a:hover {
   left: 0;
   right: 0;
   bottom: 0;
-  z-index: 1000;
+  z-index: 1002;
   display: flex;
   align-items: flex-end;
   justify-content: center;
@@ -2079,9 +2167,17 @@ a:hover {
   color: rgba(255, 255, 255, 0.4);
 }
 
+.form-input textarea,
+textarea.form-input {
+  min-height: 100px;
+  resize: vertical;
+  font-family: inherit;
+}
+
 .form-hint {
   color: rgba(255, 255, 255, 0.5);
   font-size: 14px;
+  margin-top: 4px;
 }
 
 .preferences-display {
@@ -2493,15 +2589,26 @@ a:hover {
   line-height: 1.4;
 }
 
+.public-article-row-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+
+.public-article-row-link:hover {
+  text-decoration: none;
+}
+
 .article-row-link {
   color: rgba(255, 255, 255, 0.98);
   text-decoration: none;
   transition: color 0.2s;
+  display: inline-block;
 }
 
 .article-row-link:hover {
   color: white;
-  text-decoration: underline;
+  text-decoration: none;
 }
 
 .no-liked-articles {
@@ -2813,24 +2920,26 @@ a:hover {
 .public-article-row {
   display: flex;
   gap: 16px;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.25);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
   border-radius: 16px;
-  border: 1px solid rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.15);
   padding: 24px;
   transition: all 0.3s;
   box-shadow: 
-    0 4px 16px rgba(0, 0, 0, 0.1),
+    0 4px 16px rgba(0, 0, 0, 0.2),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  cursor: pointer;
 }
 
-.public-article-row:hover {
+.public-article-row-link:hover .public-article-row {
   transform: translateY(-2px);
   box-shadow: 
-    0 8px 24px rgba(0, 0, 0, 0.15),
+    0 8px 24px rgba(0, 0, 0, 0.3),
     inset 0 1px 0 rgba(255, 255, 255, 0.15);
   border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(0, 0, 0, 0.35);
 }
 
 .rank-badge {
@@ -3237,25 +3346,30 @@ a:hover {
   font-weight: 300;
 }
 
-/* Animated Carousel */
+/* Animated Carousel - Horizontal Scrolling */
 .carousel-container {
   position: relative;
-  max-width: 500px;
+  width: 100%;
   margin: 0 auto;
-  perspective: 1000px;
-  height: 500px;
   overflow: hidden;
+  padding: 0;
 }
 
 .carousel-track {
-  position: relative;
-  width: 100%;
-  height: 100%;
+  display: flex;
+  gap: 32px;
+  will-change: transform;
+}
+
+.carousel-spacer {
+  flex: 0 0 100vw;
+  min-width: 100vw;
 }
 
 .carousel-card {
-  position: absolute;
-  width: 100%;
+  flex: 0 0 420px;
+  min-width: 420px;
+  max-width: 420px;
   background: rgba(255, 255, 255, 0.08);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
@@ -3265,68 +3379,8 @@ a:hover {
   box-shadow: 
     0 8px 32px rgba(0, 0, 0, 0.12),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  opacity: 0;
-  transform: translateX(100%) scale(0.8);
-  transition: all 0.8s cubic-bezier(0.4, 0, 0.2, 1);
-  pointer-events: none;
-}
-
-.carousel-card.active {
   opacity: 1;
-  transform: translateX(0) scale(1);
-  pointer-events: auto;
-  z-index: 2;
-}
-
-.carousel-card.prev {
-  opacity: 0.3;
-  transform: translateX(-100%) scale(0.8);
-  z-index: 1;
-}
-
-.carousel-card.next {
-  opacity: 0;
-  transform: translateX(100%) scale(0.8);
-  z-index: 0;
-}
-
-/* Swipe animation effects */
-@keyframes swipeOut {
-  0% {
-    transform: translateX(0) scale(1);
-    opacity: 1;
-  }
-  50% {
-    transform: translateX(-150%) rotate(-5deg) scale(0.9);
-    opacity: 0.5;
-  }
-  100% {
-    transform: translateX(-200%) rotate(-10deg) scale(0.8);
-    opacity: 0;
-  }
-}
-
-@keyframes swipeIn {
-  0% {
-    transform: translateX(200%) rotate(10deg) scale(0.8);
-    opacity: 0;
-  }
-  50% {
-    transform: translateX(50%) rotate(5deg) scale(0.9);
-    opacity: 0.5;
-  }
-  100% {
-    transform: translateX(0) rotate(0deg) scale(1);
-    opacity: 1;
-  }
-}
-
-.carousel-card.swiping-out {
-  animation: swipeOut 0.6s ease-in-out forwards;
-}
-
-.carousel-card.swiping-in {
-  animation: swipeIn 0.6s ease-in-out forwards;
+  transition: transform 0.3s, opacity 0.3s;
 }
 
 .demo-badges {
@@ -3498,17 +3552,20 @@ a:hover {
   }
   
   .carousel-container {
-    height: 450px;
+    padding: 0 20px;
   }
-  
+
   .carousel-card {
+    flex: 0 0 320px;
+    min-width: 320px;
+    max-width: 320px;
     padding: 24px;
   }
-  
+
   .demo-title {
     font-size: 20px;
   }
-  
+
   .demo-description {
     font-size: 14px;
   }
@@ -3867,4 +3924,119 @@ a:hover {
   .char-count {
     font-size: 12px;
   }
+}
+
+/* Reply styles */
+.reply-btn-swipe {
+  background: transparent;
+  border: none;
+  color: rgba(255, 255, 255, 0.7);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  font-size: 13px;
+  transition: color 0.2s;
+}
+
+.reply-btn-swipe:hover {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.reply-btn-swipe svg {
+  width: 14px;
+  height: 14px;
+}
+
+.reply-form-container-swipe {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.reply-form-swipe {
+  width: 100%;
+}
+
+.reply-input-wrapper-swipe {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.reply-textarea-swipe {
+  width: 100%;
+  padding: 10px 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  color: white;
+  font-size: 14px;
+  font-family: inherit;
+  resize: vertical;
+  min-height: 60px;
+}
+
+.reply-textarea-swipe:focus {
+  outline: none;
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(0, 0, 0, 0.3);
+}
+
+.reply-actions-swipe {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: flex-end;
+}
+
+.reply-submit-btn-swipe {
+  padding: 6px 16px;
+  background: linear-gradient(135deg, #fd5068 0%, #ff8a80 100%);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: white;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reply-submit-btn-swipe:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(253, 80, 104, 0.3);
+}
+
+.reply-cancel-btn-swipe {
+  padding: 6px 12px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  color: rgba(255, 255, 255, 0.7);
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reply-cancel-btn-swipe:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.comment-replies-swipe {
+  margin-top: 16px;
+  padding-left: 48px;
+  border-left: 2px solid rgba(255, 255, 255, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.comment-reply {
+  margin-left: 0;
+}
+
+.comment-reply .comment-content-swipe {
+  padding-left: 0;
 }

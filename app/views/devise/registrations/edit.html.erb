@@ -1,61 +1,77 @@
-<div class="container">
-  <h2>Edit <%= resource_name.to_s.humanize %></h2>
-
-  <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put }) do |f| %>
-  <%= render "devise/shared/error_messages", resource: resource %>
-
-  <div class="field">
-    <%= f.label :email %><br />
-    <%= f.email_field :email, autofocus: true, autocomplete: "email" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :username %><br />
-    <%= f.text_field :username, autocomplete: "username" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :linkedin_url, "LinkedIn URL" %><br />
-    <%= f.url_field :linkedin_url, autocomplete: "url" %>
-  </div>
-
-  <div class="field">
-    <%= f.label :bio %><br />
-    <%= f.text_area :bio, rows: 4 %>
-  </div>
-
-  <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
-    <div>Currently waiting confirmation for: <%= resource.unconfirmed_email %></div>
-  <% end %>
-
-  <div class="field">
-    <%= f.label :password %> <i>(leave blank if you don't want to change it)</i><br />
-    <%= f.password_field :password, autocomplete: "new-password" %>
-    <% if @minimum_password_length %>
-      <br />
-      <em><%= @minimum_password_length %> characters minimum</em>
+<div class="profile-container">
+  <div class="profile-header">
+    <h1>Edit Account</h1>
+    <%= link_to swipe_articles_path, class: "back-to-swipe-button" do %>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+        <path d="M19 12H5M12 19l-7-7 7-7"/>
+      </svg>
+      Back to Swipe
     <% end %>
   </div>
 
-  <div class="field">
-    <%= f.label :password_confirmation %><br />
-    <%= f.password_field :password_confirmation, autocomplete: "new-password" %>
+  <div class="profile-section">
+    <h2>Account Information</h2>
+    
+    <%= form_for(resource, as: resource_name, url: registration_path(resource_name), html: { method: :put, class: "profile-form" }) do |f| %>
+      <%= render "devise/shared/error_messages", resource: resource %>
+
+      <div class="form-field">
+        <%= f.label :username, "Username", class: "form-label" %>
+        <%= f.text_field :username, autocomplete: "username", class: "form-input" %>
+      </div>
+
+      <div class="form-field">
+        <%= f.label :email, "Email", class: "form-label" %>
+        <%= f.email_field :email, autofocus: true, autocomplete: "email", class: "form-input" %>
+      </div>
+
+      <div class="form-field">
+        <%= f.label :linkedin_url, "LinkedIn URL", class: "form-label" %>
+        <%= f.url_field :linkedin_url, autocomplete: "url", class: "form-input" %>
+      </div>
+
+      <div class="form-field">
+        <%= f.label :bio, "Bio", class: "form-label" %>
+        <%= f.text_area :bio, rows: 4, class: "form-input" %>
+      </div>
+
+      <% if devise_mapping.confirmable? && resource.pending_reconfirmation? %>
+        <div class="form-field">
+          <p class="form-hint">Currently waiting confirmation for: <%= resource.unconfirmed_email %></p>
+        </div>
+      <% end %>
+
+      <div class="form-field">
+        <%= f.label :password, "New Password (leave blank if you don't want to change it)", class: "form-label" %>
+        <%= f.password_field :password, autocomplete: "new-password", class: "form-input" %>
+        <% if @minimum_password_length %>
+          <small class="form-hint">(<%= @minimum_password_length %> characters minimum)</small>
+        <% end %>
+      </div>
+
+      <div class="form-field">
+        <%= f.label :password_confirmation, "Confirm New Password", class: "form-label" %>
+        <%= f.password_field :password_confirmation, autocomplete: "new-password", class: "form-input" %>
+      </div>
+
+      <div class="form-field">
+        <%= f.label :current_password, "Current Password (we need your current password to confirm your changes)", class: "form-label" %>
+        <%= f.password_field :current_password, autocomplete: "current-password", class: "form-input" %>
+      </div>
+
+      <div class="form-actions">
+        <%= f.submit "Update Account", class: "btn-primary" %>
+      </div>
+    <% end %>
+
+    <div style="margin-top: 40px; padding-top: 30px; border-top: 1px solid rgba(255, 255, 255, 0.1);">
+      <h3 style="color: white; margin-bottom: 20px; font-size: 1.2rem;">Cancel Account</h3>
+      <p style="color: rgba(255, 255, 255, 0.7); margin-bottom: 16px;">Unhappy? You can cancel your account below.</p>
+      <%= button_to "Cancel my account", registration_path(resource_name), 
+          data: { confirm: "Are you sure? This action cannot be undone.", turbo_confirm: "Are you sure? This action cannot be undone." }, 
+          method: :delete,
+          class: "btn-secondary",
+          style: "background: rgba(255, 107, 107, 0.2); border-color: rgba(255, 107, 107, 0.5); color: #ff6b6b;" %>
+    </div>
   </div>
-
-  <div class="field">
-    <%= f.label :current_password %> <i>(we need your current password to confirm your changes)</i><br />
-    <%= f.password_field :current_password, autocomplete: "current-password" %>
-  </div>
-
-  <div class="actions">
-    <%= f.submit "Update" %>
-  </div>
-  <% end %>
-
-  <h3 style="color: white; margin-top: 30px;">Cancel my account</h3>
-
-  <div>Unhappy? <%= button_to "Cancel my account", registration_path(resource_name), data: { confirm: "Are you sure?", turbo_confirm: "Are you sure?" }, method: :delete %></div>
-
-  <%= link_to "Back", :back %>
 </div>
-
