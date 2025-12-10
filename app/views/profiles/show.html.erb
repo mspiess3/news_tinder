@@ -1,6 +1,6 @@
 <div class="profile-container">
   <div class="profile-header">
-    <h1>Profile</h1>
+    <h1><%= @viewing_other_user ? "#{@user.username || @user.email.split('@').first}'s Profile" : "Profile" %></h1>
     <%= link_to swipe_articles_path, class: "back-to-swipe-button" do %>
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <path d="M19 12H5M12 19l-7-7 7-7"/>
@@ -9,87 +9,143 @@
     <% end %>
   </div>
 
-  <div class="profile-tabs">
-    <button type="button" class="tab-button active" data-tab="account">Account</button>
-    <button type="button" class="tab-button" data-tab="preferences">Preferences</button>
-  </div>
-
-  <div class="tab-content active" id="account-tab">
+  <% if @viewing_other_user %>
+    <!-- Public Profile View -->
     <div class="profile-section">
-      <h2>Account Information</h2>
-      
-      <%= form_with model: @user, url: user_registration_path, method: :patch, local: true, class: "profile-form" do |f| %>
-        <div class="form-field">
-          <%= f.label :username, "Username", class: "form-label" %>
-          <%= f.text_field :username, class: "form-input", value: @user.username %>
+      <div class="profile-info-card">
+        <div class="profile-avatar-large">
+          <div class="avatar-circle-large">
+            <%= @user.username&.first&.upcase || @user.email&.first&.upcase || "U" %>
+          </div>
         </div>
-
-        <div class="form-field">
-          <%= f.label :email, "Email", class: "form-label" %>
-          <%= f.email_field :email, class: "form-input", value: @user.email %>
-        </div>
-
-        <div class="form-field">
-          <%= f.label :password, "New Password (leave blank if you don't want to change it)", class: "form-label" %>
-          <%= f.password_field :password, class: "form-input", autocomplete: "new-password" %>
-          <% if @minimum_password_length %>
-            <small class="form-hint">(<%= @minimum_password_length %> characters minimum)</small>
-          <% end %>
-        </div>
-
-        <div class="form-field">
-          <%= f.label :password_confirmation, "Confirm New Password", class: "form-label" %>
-          <%= f.password_field :password_confirmation, class: "form-input", autocomplete: "new-password" %>
-        </div>
-
-        <div class="form-field">
-          <%= f.label :current_password, "Current Password (we need your current password to confirm your changes)", class: "form-label" %>
-          <%= f.password_field :current_password, class: "form-input", autocomplete: "current-password" %>
-        </div>
-
-        <div class="form-actions">
-          <%= f.submit "Update Account", class: "btn-primary" %>
-        </div>
-      <% end %>
-    </div>
-  </div>
-
-  <div class="tab-content" id="preferences-tab">
-    <div class="profile-section">
-      <h2>Current Preferences</h2>
-      <p class="section-description">Your current preference scores for each category (0-100):</p>
-      
-      <div class="preferences-display">
-        <% NewsArticle::CATEGORIES.each do |category| %>
-          <% 
-            # Handle both string and symbol keys from JSON deserialization
-            # Safely handle nil preference_vector
-            prefs = @user_preference.preference_vector || {}
-            score = prefs[category.to_sym] || 
-                    prefs[category.to_s] || 
-                    50
-            # Round to nearest whole number for display
-            rounded_score = score.to_f.round
-          %>
-          <div class="preference-display-item">
-            <div class="preference-label-display">
-              <span><%= category.humanize %></span>
-              <span class="preference-value-display">
-                <%= rounded_score %>
-              </span>
-            </div>
-            <div class="preference-bar-container">
-              <div class="preference-bar" style="width: <%= rounded_score %>%"></div>
-            </div>
+        
+        <h2 class="profile-username"><%= @user.username || @user.email.split('@').first %></h2>
+        
+        <% if @user.bio.present? %>
+          <div class="profile-bio">
+            <p><%= simple_format(@user.bio) %></p>
+          </div>
+        <% end %>
+        
+        <% if @user.linkedin_url.present? %>
+          <div class="profile-linkedin">
+            <%= link_to @user.linkedin_url, target: "_blank", rel: "noopener noreferrer", class: "linkedin-link" do %>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              View LinkedIn Profile
+            <% end %>
           </div>
         <% end %>
       </div>
-
-      <div class="form-actions">
-        <%= link_to "Edit Preferences", edit_preferences_path, class: "btn-primary" %>
+      
+      <div class="profile-preferences-section">
+        <h3>Top 3 News Preferences</h3>
+        <% top_3 = @user.top_3_preferences %>
+        <% if top_3.any? %>
+          <div class="top-preferences-list">
+            <% top_3.each_with_index do |(category, score), index| %>
+              <div class="top-preference-item">
+                <div class="preference-rank"><%= index + 1 %></div>
+                <div class="preference-info">
+                  <span class="preference-category"><%= category.humanize %></span>
+                  <div class="preference-bar-container">
+                    <div class="preference-bar" style="width: <%= score.round %>%"></div>
+                  </div>
+                  <span class="preference-score"><%= score.round %>/100</span>
+                </div>
+              </div>
+            <% end %>
+          </div>
+        <% else %>
+          <p class="no-preferences">No preferences set yet.</p>
+        <% end %>
       </div>
     </div>
-  </div>
+  <% else %>
+    <!-- Own Profile View (with tabs) -->
+    <div class="profile-tabs">
+      <button type="button" class="tab-button active" data-tab="account">Account</button>
+      <button type="button" class="tab-button" data-tab="preferences">Preferences</button>
+    </div>
+
+    <div class="tab-content active" id="account-tab">
+      <div class="profile-section">
+        <h2>Account Information</h2>
+        
+        <%= form_with model: @user, url: user_registration_path, method: :patch, local: true, class: "profile-form" do |f| %>
+          <div class="form-field">
+            <%= f.label :username, "Username", class: "form-label" %>
+            <%= f.text_field :username, class: "form-input", value: @user.username %>
+          </div>
+
+          <div class="form-field">
+            <%= f.label :email, "Email", class: "form-label" %>
+            <%= f.email_field :email, class: "form-input", value: @user.email %>
+          </div>
+
+          <div class="form-field">
+            <%= f.label :password, "New Password (leave blank if you don't want to change it)", class: "form-label" %>
+            <%= f.password_field :password, class: "form-input", autocomplete: "new-password" %>
+            <% if @minimum_password_length %>
+              <small class="form-hint">(<%= @minimum_password_length %> characters minimum)</small>
+            <% end %>
+          </div>
+
+          <div class="form-field">
+            <%= f.label :password_confirmation, "Confirm New Password", class: "form-label" %>
+            <%= f.password_field :password_confirmation, class: "form-input", autocomplete: "new-password" %>
+          </div>
+
+          <div class="form-field">
+            <%= f.label :current_password, "Current Password (we need your current password to confirm your changes)", class: "form-label" %>
+            <%= f.password_field :current_password, class: "form-input", autocomplete: "current-password" %>
+          </div>
+
+          <div class="form-actions">
+            <%= f.submit "Update Account", class: "btn-primary" %>
+          </div>
+        <% end %>
+      </div>
+    </div>
+
+    <div class="tab-content" id="preferences-tab">
+      <div class="profile-section">
+        <h2>Current Preferences</h2>
+        <p class="section-description">Your current preference scores for each category (0-100):</p>
+        
+        <div class="preferences-display">
+          <% NewsArticle::CATEGORIES.each do |category| %>
+            <% 
+              # Handle both string and symbol keys from JSON deserialization
+              # Safely handle nil preference_vector
+              prefs = @user_preference.preference_vector || {}
+              score = prefs[category.to_sym] || 
+                      prefs[category.to_s] || 
+                      50
+              # Round to nearest whole number for display
+              rounded_score = score.to_f.round
+            %>
+            <div class="preference-display-item">
+              <div class="preference-label-display">
+                <span><%= category.humanize %></span>
+                <span class="preference-value-display">
+                  <%= rounded_score %>
+                </span>
+              </div>
+              <div class="preference-bar-container">
+                <div class="preference-bar" style="width: <%= rounded_score %>%"></div>
+              </div>
+            </div>
+          <% end %>
+        </div>
+
+        <div class="form-actions">
+          <%= link_to "Edit Preferences", edit_preferences_path, class: "btn-primary" %>
+        </div>
+      </div>
+    </div>
+  <% end %>
 </div>
 
 <script>

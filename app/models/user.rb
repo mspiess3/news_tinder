@@ -18,4 +18,15 @@ class User < ApplicationRecord
     
     create_user_preference(preference_vector: initial_vector)
   end
+  
+  def top_3_preferences
+    preference_vector = user_preference&.preference_vector || {}
+    # Convert to array of [category, score] and sort by score (descending)
+    sorted_prefs = preference_vector.map do |category, score|
+      [category.to_s, score.to_f]
+    end.sort_by { |_, score| -score }
+    
+    # Return top 3
+    sorted_prefs.first(3)
+  end
 end

@@ -113,7 +113,9 @@
             <div class="comment-content">
               <div class="comment-header">
                 <span class="comment-author">
-                  <%= comment.user.username || comment.user.email.split('@').first %>
+                  <%= link_to user_profile_path(comment.user.id), class: "comment-author-link" do %>
+                    <%= comment.user.username || comment.user.email.split('@').first %>
+                  <% end %>
                 </span>
                 <span class="comment-time">
                   <%= time_ago_in_words(comment.created_at) %> ago

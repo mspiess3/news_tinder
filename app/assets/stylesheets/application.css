@@ -1138,6 +1138,17 @@ a:hover {
   border: 2px solid rgba(255, 255, 255, 0.15);
 }
 
+.avatar-image-swipe {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  box-shadow: 
+    0 2px 8px rgba(253, 80, 104, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
 .comment-content-swipe {
   flex: 1;
   min-width: 0;
@@ -1156,6 +1167,18 @@ a:hover {
   font-size: 13px;
   color: rgba(255, 255, 255, 0.95);
   letter-spacing: 0.1px;
+}
+
+.comment-author-link {
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  transition: color 0.2s, text-decoration 0.2s;
+  cursor: pointer;
+}
+
+.comment-author-link:hover {
+  color: white;
+  text-decoration: underline;
 }
 
 .comment-time-swipe {
@@ -2167,6 +2190,50 @@ a:hover {
   color: rgba(255, 255, 255, 0.4);
 }
 
+.form-input-file {
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.form-input-file:hover {
+  border-color: rgba(255, 255, 255, 0.3);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.form-input-file:focus {
+  outline: none;
+  border-color: #4CAF50;
+  background: rgba(255, 255, 255, 0.15);
+  box-shadow: 0 0 0 3px rgba(76, 175, 80, 0.1);
+}
+
+.current-avatar-preview {
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+.avatar-preview-image {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  margin-bottom: 8px;
+}
+
+.avatar-hint {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  margin: 0;
+}
+
 .form-input textarea,
 textarea.form-input {
   min-height: 100px;
@@ -2218,6 +2285,177 @@ textarea.form-input {
   background: linear-gradient(90deg, #4CAF50, #45a049);
   border-radius: 4px;
   transition: width 0.3s ease;
+}
+
+/* Public Profile View Styles */
+.profile-info-card {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.profile-avatar-large {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+}
+
+.avatar-circle-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), rgba(255, 255, 255, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 48px;
+  font-weight: 700;
+  color: white;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.avatar-image-large {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+}
+
+.profile-username {
+  font-size: 32px;
+  font-weight: 700;
+  color: white;
+  margin: 0 0 20px 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.profile-bio {
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 20px;
+  margin: 20px 0;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  text-align: left;
+}
+
+.profile-bio p {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 1.6;
+  font-size: 16px;
+}
+
+.profile-linkedin {
+  margin: 20px 0;
+}
+
+.linkedin-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  border-radius: 8px;
+  color: white;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+}
+
+.linkedin-link:hover {
+  background: rgba(255, 255, 255, 0.2);
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  text-decoration: none;
+  color: white;
+}
+
+.linkedin-link svg {
+  width: 20px;
+  height: 20px;
+}
+
+.profile-preferences-section {
+  margin-top: 40px;
+}
+
+.profile-preferences-section h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 24px;
+  text-align: center;
+}
+
+.top-preferences-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.top-preference-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  background: rgba(255, 255, 255, 0.05);
+  backdrop-filter: blur(10px);
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+}
+
+.top-preference-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  transform: translateX(4px);
+}
+
+.preference-rank {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #4CAF50, #45a049);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 18px;
+  color: white;
+  box-shadow: 0 4px 12px rgba(76, 175, 80, 0.3);
+}
+
+.preference-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.preference-category {
+  font-weight: 600;
+  font-size: 18px;
+  color: white;
+  text-transform: capitalize;
+}
+
+.preference-score {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.7);
+  font-weight: 500;
+}
+
+.no-preferences {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.6);
+  font-style: italic;
+  padding: 40px 20px;
 }
 
 /* Liked Articles Page */
@@ -3771,6 +4009,17 @@ textarea.form-input {
   border: 2px solid rgba(255, 255, 255, 0.2);
 }
 
+.avatar-image {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  box-shadow: 
+    0 4px 12px rgba(253, 80, 104, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
 .comment-content {
   flex: 1;
   min-width: 0;
@@ -3789,6 +4038,18 @@ textarea.form-input {
   font-size: 15px;
   color: rgba(255, 255, 255, 0.95);
   letter-spacing: 0.2px;
+}
+
+.comment-author-link {
+  color: rgba(255, 255, 255, 0.95);
+  text-decoration: none;
+  transition: color 0.2s, text-decoration 0.2s;
+  cursor: pointer;
+}
+
+.comment-author-link:hover {
+  color: white;
+  text-decoration: underline;
 }
 
 .comment-time {
@@ -3898,6 +4159,11 @@ textarea.form-input {
     width: 40px;
     height: 40px;
     font-size: 18px;
+  }
+
+  .avatar-image {
+    width: 40px;
+    height: 40px;
   }
   
   .comment-author {

@@ -7,7 +7,9 @@
   <div class="comment-content-swipe">
     <div class="comment-header-swipe">
       <span class="comment-author-swipe">
-        <%= comment.user.username || comment.user.email.split('@').first %>
+        <%= link_to user_profile_path(comment.user.id), class: "comment-author-link" do %>
+          <%= comment.user.username || comment.user.email.split('@').first %>
+        <% end %>
       </span>
       <span class="comment-time-swipe">
         <%= time_ago_in_words(comment.created_at) %> ago
