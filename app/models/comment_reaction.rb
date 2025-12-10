@@ -5,7 +5,6 @@ class CommentReaction < ApplicationRecord
   validates :reaction, presence: true, inclusion: { in: %w[like dislike] }
   validates :user_id, uniqueness: { scope: :comment_id, message: "can only react once per comment" }
 
-  scope :likes, -> { where(reaction: 'like') }
-  scope :dislikes, -> { where(reaction: 'dislike') }
+  scope :likes, -> { where(reaction: "like") }
+  scope :dislikes, -> { where(reaction: "dislike") }
 end
-

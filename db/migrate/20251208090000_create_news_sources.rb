@@ -6,9 +6,8 @@ class CreateNewsSources < ActiveRecord::Migration[8.1]
       t.integer :credibility_score, default: 50, null: false  # 0-100
       t.timestamps
     end
-    
+
     add_index :news_sources, :source_id, unique: true
     add_index :news_sources, :credibility_score
   end
 end
-

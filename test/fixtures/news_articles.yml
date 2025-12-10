@@ -1,13 +1,13 @@
 # Read about fixtures at https://api.rubyonrails.org/classes/ActiveRecord/FixtureSet.html
 
 one:
-  article_name: MyString
-  article_summary: MyText
-  article_url: MyString
-  article_vector: MyText
+  article_name: "Test Article One"
+  article_summary: "This is a test article summary"
+  article_url: "https://example.com/article1"
+  article_vector: "{}"
 
 two:
-  article_name: MyString
-  article_summary: MyText
-  article_url: MyString
-  article_vector: MyText
+  article_name: "Test Article Two"
+  article_summary: "This is another test article summary"
+  article_url: "https://example.com/article2"
+  article_vector: "{}"

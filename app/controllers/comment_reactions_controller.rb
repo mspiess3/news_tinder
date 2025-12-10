@@ -5,9 +5,9 @@ class CommentReactionsController < ApplicationController
   def create
     reaction_type = params[:reaction] # 'like' or 'dislike'
     article_id = @comment.news_article_id
-    
+
     unless %w[like dislike].include?(reaction_type)
-      redirect_to swipe_articles_path(article_id: article_id), alert: 'Invalid reaction'
+      redirect_to swipe_articles_path(article_id: article_id), alert: "Invalid reaction"
       return
     end
 
@@ -18,16 +18,16 @@ class CommentReactionsController < ApplicationController
       if existing_reaction.reaction == reaction_type
         # Same reaction - remove it (toggle off)
         existing_reaction.destroy
-        redirect_to swipe_articles_path(article_id: article_id), notice: 'Reaction removed'
+        redirect_to swipe_articles_path(article_id: article_id), notice: "Reaction removed"
       else
         # Different reaction - update it
         existing_reaction.update(reaction: reaction_type)
-        redirect_to swipe_articles_path(article_id: article_id), notice: 'Reaction updated'
+        redirect_to swipe_articles_path(article_id: article_id), notice: "Reaction updated"
       end
     else
       # New reaction
       @comment.comment_reactions.create(user: current_user, reaction: reaction_type)
-      redirect_to swipe_articles_path(article_id: article_id), notice: reaction_type == 'like' ? 'Liked!' : 'Disliked'
+      redirect_to swipe_articles_path(article_id: article_id), notice: reaction_type == "like" ? "Liked!" : "Disliked"
     end
   end
 
@@ -37,4 +37,3 @@ class CommentReactionsController < ApplicationController
     @comment = Comment.find(params[:comment_id])
   end
 end
-

@@ -17,16 +17,16 @@ gem "stimulus-rails"
 # Build JSON APIs with ease [https://github.com/rails/jbuilder]
 gem "jbuilder"
 
-gem 'devise'
+gem "devise"
 
 # HTTP client for API requests
-gem 'httparty'
+gem "httparty"
 
 # OpenAI API client
-gem 'ruby-openai'
+gem "ruby-openai"
 
 # Environment variables
-gem 'dotenv-rails', groups: [:development, :production]
+gem "dotenv-rails", groups: [ :development, :production ]
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 # gem "bcrypt", "~> 3.1.7"

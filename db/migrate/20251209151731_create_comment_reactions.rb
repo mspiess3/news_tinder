@@ -8,7 +8,7 @@ class CreateCommentReactions < ActiveRecord::Migration[8.1]
       t.timestamps
     end
 
-    add_index :comment_reactions, [:comment_id, :user_id], unique: true
-    add_index :comment_reactions, [:comment_id, :reaction]
+    add_index :comment_reactions, [ :comment_id, :user_id ], unique: true
+    add_index :comment_reactions, [ :comment_id, :reaction ]
   end
 end
