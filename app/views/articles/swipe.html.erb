@@ -76,6 +76,40 @@
                 </div>
               <% end %>
               
+              <!-- Social Sharing Icons -->
+              <div class="article-social-share">
+                <% share_url = @article.article_url %>
+                <% share_title = @article.article_name %>
+                <% encoded_url = ERB::Util.url_encode(share_url) %>
+                <% encoded_title = ERB::Util.url_encode(share_title) %>
+                
+                <a href="https://www.facebook.com/sharer/sharer.php?u=<%= encoded_url %>" target="_blank" rel="noopener noreferrer" class="social-share-link" title="Share on Facebook">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+                  </svg>
+                </a>
+                
+                <a href="https://twitter.com/intent/tweet?url=<%= encoded_url %>&text=<%= encoded_title %>" target="_blank" rel="noopener noreferrer" class="social-share-link share-x-icon" title="Share on X">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="#ffffff">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#ffffff"/>
+                  </svg>
+                </a>
+                
+                <a href="mailto:?subject=<%= encoded_title %>&body=<%= encoded_url %>" class="social-share-link" title="Share via Email">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                    <polyline points="22,6 12,13 2,6"/>
+                  </svg>
+                </a>
+                
+                <button onclick="copyArticleLink('<%= share_url %>')" class="social-share-link" title="Copy link">
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+                  </svg>
+                </button>
+              </div>
+              
             </div>
           </div>
         </div>
@@ -179,6 +213,39 @@
         </div>
         
         <div class="modal-footer">
+          <div class="modal-social-share">
+            <% share_url = @article.article_url %>
+            <% share_title = @article.article_name %>
+            <% encoded_url = ERB::Util.url_encode(share_url) %>
+            <% encoded_title = ERB::Util.url_encode(share_title) %>
+            
+            <a href="https://www.facebook.com/sharer/sharer.php?u=<%= encoded_url %>" target="_blank" rel="noopener noreferrer" class="social-share-link" title="Share on Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>
+              </svg>
+            </a>
+            
+            <a href="https://twitter.com/intent/tweet?url=<%= encoded_url %>&text=<%= encoded_title %>" target="_blank" rel="noopener noreferrer" class="social-share-link share-x-icon" title="Share on X">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="#ffffff">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="#ffffff"/>
+              </svg>
+            </a>
+            
+            <a href="mailto:?subject=<%= encoded_title %>&body=<%= encoded_url %>" class="social-share-link" title="Share via Email">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/>
+                <polyline points="22,6 12,13 2,6"/>
+              </svg>
+            </a>
+            
+            <button onclick="copyArticleLink('<%= share_url %>')" class="social-share-link" title="Copy link">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/>
+                <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/>
+              </svg>
+            </button>
+          </div>
+          
           <p class="iframe-note">This site may block embedded viewing.</p>
           <a id="externalArticleLink" href="<%= @article.article_url %>" target="_blank" class="external-link-button">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -297,6 +364,42 @@
         if (textarea) textarea.focus();
       }
     }
+  }
+  
+  // Copy article link function
+  function copyArticleLink(url) {
+    navigator.clipboard.writeText(url).then(function() {
+      // Show a brief feedback
+      const button = document.querySelector('.social-share-link[onclick*="copyArticleLink"]');
+      if (button) {
+        const originalTitle = button.title;
+        button.title = 'Link copied!';
+        setTimeout(function() {
+          button.title = originalTitle;
+        }, 2000);
+      }
+    }).catch(function(err) {
+      console.error('Failed to copy link:', err);
+      // Fallback for older browsers
+      const textArea = document.createElement('textarea');
+      textArea.value = url;
+      document.body.appendChild(textArea);
+      textArea.select();
+      try {
+        document.execCommand('copy');
+        const button = document.querySelector('.social-share-link[onclick*="copyArticleLink"]');
+        if (button) {
+          const originalTitle = button.title;
+          button.title = 'Link copied!';
+          setTimeout(function() {
+            button.title = originalTitle;
+          }, 2000);
+        }
+      } catch (err) {
+        console.error('Fallback copy failed:', err);
+      }
+      document.body.removeChild(textArea);
+    });
   }
   
   // Character counter for comment textarea
