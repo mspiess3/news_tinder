@@ -139,20 +139,20 @@ class ArticlesController < ApplicationController
     @top_liked_with_stats = @top_liked.map do |article|
       {
         article: article,
-        likes_count: article.swipes.select { |s| s.reaction == "right" }.count,
+        likes_count: article.swipes.where(reaction: "right").count,
         comments_count: article.comments.count,
         source_credibility: article.source_credibility
       }
-    end
+    end.sort_by { |item| -item[:likes_count] }
 
     @top_commented_with_stats = @top_commented.map do |article|
       {
         article: article,
-        likes_count: article.swipes.select { |s| s.reaction == "right" }.count,
+        likes_count: article.swipes.where(reaction: "right").count,
         comments_count: article.comments.count,
         source_credibility: article.source_credibility
       }
-    end
+    end.sort_by { |item| -item[:comments_count] }
   end
 
   private
