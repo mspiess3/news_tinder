@@ -225,25 +225,46 @@
     });
   }
   
-  // Character counter for comment textarea
-  document.addEventListener('DOMContentLoaded', function() {
+  // Helper function to update character counter display
+  function updateCharCount(charCount, length) {
+    if (!charCount) return;
+    charCount.textContent = `${length} / 5000`;
+    
+    if (length > 4500) {
+      charCount.style.color = '#ff6b6b';
+    } else if (length > 4000) {
+      charCount.style.color = '#ffab40';
+    } else {
+      charCount.style.color = 'rgba(255, 255, 255, 0.6)';
+    }
+  }
+  
+  // Character counter initialization - works with Turbo
+  function setupCharCounters() {
     const textarea = document.querySelector('.comment-textarea');
     const charCount = document.querySelector('.char-count');
     
     if (textarea && charCount) {
-      textarea.addEventListener('input', function() {
-        const length = this.value.length;
-        charCount.textContent = `${length} / 5000`;
+      // Check if already initialized
+      if (textarea.dataset.counterInitialized !== 'true') {
+        textarea.dataset.counterInitialized = 'true';
         
-        if (length > 4500) {
-          charCount.style.color = '#ff6b6b';
-        } else if (length > 4000) {
-          charCount.style.color = '#ffab40';
-        } else {
-          charCount.style.color = 'rgba(255, 255, 255, 0.6)';
-        }
-      });
+        // Update initial count
+        updateCharCount(charCount, textarea.value.length);
+        
+        // Add input listener
+        textarea.addEventListener('input', function() {
+          updateCharCount(charCount, this.value.length);
+        });
+      }
     }
-  });
+  }
+  
+  // Initialize on DOMContentLoaded (for initial page load)
+  document.addEventListener('DOMContentLoaded', setupCharCounters);
+  
+  // Initialize on Turbo load events (for Turbo navigation)
+  document.addEventListener('turbo:load', setupCharCounters);
+  document.addEventListener('turbo:frame-load', setupCharCounters);
 </script>
 
